@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-ver="ED">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Factor YBR 125 — planta técnica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: oficina técnica, direta — um desenho de engenharia que se consulta com a moto do lado
+   IDEA: a cópia heliográfica (blueprint) de uma prancha de manual de serviço, com carimbo e balões numerados
+   PICTURE: a moto inteira em vista lateral raio-X; lado oculto tracejado; cabos em coral, elétrica em azul-gelo
+   COLOUR and TYPE: azul-cianotipia fixo nos dois temas, traço branco, coral e azul-gelo; Barlow Condensed nos rótulos
+   LAYOUT: prancha larga no topo, ficha da peça sobre o canto livre, carimbo, simulador do guidão, lista de peças */
+:root{color-scheme:dark;--paper:#123c75;--paper2:#0e3263;--line:#eef4ff;--mute:#b3cbec;--coral:#ff7d6b;--ice:#86e3ff;--warn:#ffc2b8;--grid:rgba(173,208,255,.08);--grid2:rgba(173,208,255,.15)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--line);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.4vw,52px) max(4vw,16px)}
+.wrap{max-width:1320px;margin:0 auto}
+h1,h2,h3{font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,50px)}
+h2{font-size:clamp(26px,3vw,36px);margin-bottom:10px}
+.lead{max-width:68ch;color:var(--mute);margin:10px 0 0;font-size:17px}
+.head{padding-bottom:16px}
+button{font:600 15px/1 'Barlow Condensed',Barlow,sans-serif;color:var(--line);background:transparent;border:1px solid rgba(238,244,255,.35);border-radius:6px;min-height:40px;padding:0 12px;cursor:pointer}
+button:hover{border-color:var(--line)}
+button:focus-visible,.bl:focus-visible,input:focus-visible,tr:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+button[aria-pressed=true]{background:var(--line);color:var(--paper);border-color:var(--line)}
+button:disabled{opacity:.35;cursor:default}
+.tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 14px}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.grp>span{flex:none;font:600 14px 'Barlow Condensed',sans-serif;color:var(--mute);margin-right:2px}
+.chip i{display:inline-block;width:14px;height:3px;border-radius:2px;background:var(--line);margin-right:6px;vertical-align:middle}
+.chip[data-ly=cabos] i{background:var(--coral)}.chip[data-ly=eletrico] i{background:var(--ice)}
+.chip[aria-pressed=true] i{background:var(--paper)}
+#diag{border-color:var(--coral);color:var(--coral)}#diag[aria-pressed=true]{background:var(--coral);color:var(--paper)}
+.figwrap{position:relative;border:1px solid rgba(238,244,255,.4);border-radius:4px;background-color:var(--paper);background-image:linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.scroller{overflow-x:auto}
+#bp{display:block;width:100%;height:auto;min-width:880px}
+#bp text{font-family:'Barlow Condensed',sans-serif}
+.pt{--c:var(--line);cursor:pointer;transition:opacity .2s}
+.pt[data-ly=cabos]{--c:var(--coral)}.pt[data-ly=eletrico]{--c:var(--ice)}
+.pt *{fill:transparent;stroke:var(--c);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.pt .o{fill:none}.pt .soft{fill:rgba(238,244,255,.05)}
+.pt .to,.pt .ti{fill:none}.pt .ti{stroke:var(--paper)}
+.pt .cab{stroke-width:2.6}.pt .wire{stroke-width:1.8}.pt .thin{stroke-width:.7;opacity:.55}
+.pt .dash{stroke-dasharray:5 4}
+.pt .cl{stroke-width:.8;stroke-dasharray:16 4 2 4;opacity:.6;fill:none}
+.pt .hit{stroke:transparent;stroke-width:14px;fill:none;stroke-dasharray:none}
+.pt.far *{stroke-dasharray:7 5;fill:none}
+#bp[data-view=esq] .pt .sD,#bp[data-view=dir] .pt .sE{stroke-dasharray:7 5}
+.pt.far .hit{stroke-dasharray:none}
+.pt.hot{filter:drop-shadow(0 0 3px rgba(255,255,255,.75))}
+.pt.hot *{stroke-width:2.2}.pt.hot .cab{stroke-width:3.4}
+.pt.hot .hit{stroke-width:14px}
+#bp.sel .pt:not(.hot),#bp.sel .bl:not(.hot){opacity:.18}
+.bl{cursor:pointer;outline:none}
+.bl line{stroke:var(--line);stroke-width:.6;opacity:.26}
+.bl .dot{fill:var(--line);opacity:.7}
+.bl .b{fill:var(--paper);stroke:var(--line);stroke-width:1.2}
+.bl text{fill:var(--line);font-size:15px;font-weight:600;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.bl[data-ly=cabos] .b{stroke:var(--coral)}.bl[data-ly=eletrico] .b{stroke:var(--ice)}
+.bl.hot line{opacity:1;stroke-width:1.3}.bl.hot .dot{opacity:1}.bl.hot .b{fill:var(--line)}.bl.hot text{fill:var(--paper)}
+#bp.h-quadro [data-ly=quadro],#bp.h-direcao [data-ly=direcao],#bp.h-rodas [data-ly=rodas],#bp.h-motor [data-ly=motor],#bp.h-alimentacao [data-ly=alimentacao],#bp.h-cabos [data-ly=cabos],#bp.h-eletrico [data-ly=eletrico]{display:none}
+#bp[data-side=E] [data-sd=D],#bp[data-side=D] [data-sd=E]{opacity:.1}
+[data-ver=ED] .vEK,[data-ver=ED] .vK,[data-ver=E] .vED,[data-ver=E] .vK,[data-ver=K] .vED,[data-ver=K] .vE{display:none}
+.dim{stroke:var(--mute);stroke-width:.9;fill:none}
+.ext{stroke:var(--mute);stroke-width:.6;fill:none;opacity:.8}
+.dt{fill:var(--mute);font-size:15px;font-weight:500}
+.figwrap.cr .card{left:auto;right:1.6%}
+.card{position:absolute;left:1.6%;top:8.5%;width:clamp(230px,24%,320px);max-height:46%;overflow:auto;background:rgba(14,50,99,.94);border:1px solid rgba(238,244,255,.45);border-radius:6px;padding:14px 16px;font-size:15px;line-height:1.45}
+.card h3{font-size:24px}
+.ch{display:flex;gap:10px;align-items:flex-start}
+.ch h3{flex:1}
+.num{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--line);color:var(--paper);font:700 16px 'Barlow Condensed',sans-serif}
+.x{min-height:30px;padding:0 9px;border-color:rgba(238,244,255,.3)}
+.tags{color:var(--mute);font-size:14px;margin:6px 0 4px}
+.card dl{margin:0}.card dt{font:600 14px 'Barlow Condensed',sans-serif;color:var(--mute);margin-top:8px}.card dd{margin:0}
+.card ol{margin:8px 0 0;padding-left:20px}.card li{margin:4px 0}
+.lg{list-style:none;padding:0;margin:10px 0}.lg li{display:flex;align-items:center;gap:10px;margin:5px 0}
+.lg i{flex:none;width:34px;height:0;border-top:2px solid var(--line)}
+.lg .s2{border-top-style:dashed}.lg .s3{border-top:3px solid var(--coral)}.lg .s4{border-top-color:var(--ice)}.lg .s5{border-top:1px dashed var(--mute)}
+.hint{display:none;color:var(--mute);font-size:14px;margin:0 0 8px}.cap{color:var(--mute);font-size:14px;margin:8px 0 0}
+.tb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));border:1px solid rgba(238,244,255,.4);border-top:0;border-radius:0 0 4px 4px}
+.tb div{padding:9px 12px;border-top:1px solid rgba(238,244,255,.25);border-left:1px solid rgba(238,244,255,.25);font-size:15px}
+.tb b{display:block;font:600 14px 'Barlow Condensed',sans-serif;color:var(--mute)}
+.steer{background:var(--paper2)}
+.sgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:18px}
+.tv{border:1px solid rgba(238,244,255,.35);border-radius:4px;background-color:var(--paper2);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px}
+#top{display:block;width:100%;height:auto}
+#top text{font:500 15px 'Barlow Condensed',sans-serif;fill:var(--mute)}
+#top .f *{fill:transparent;stroke:var(--line);stroke-width:1.5}
+#top .f .o{fill:none}#top .f text{fill:var(--mute);stroke:none}#top .f .soft{fill:rgba(238,244,255,.05)}
+#top .to{stroke:var(--line);fill:none}#top .ti{stroke:var(--paper2);fill:none}
+#top .under{stroke-dasharray:6 5;opacity:.7}
+#top .cb{fill:none;stroke:var(--coral);stroke-width:3;stroke-linecap:round}
+#top .cb.taut{stroke-width:4.5;filter:drop-shadow(0 0 4px var(--coral))}
+#top .tt{fill:var(--coral);font-weight:600}
+.ctl label{display:block;font:600 15px 'Barlow Condensed',sans-serif;color:var(--mute);margin:0 0 6px}
+input[type=range]{width:100%;height:44px;accent-color:var(--coral)}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 16px}
+.ang{font:700 28px 'Barlow Condensed',sans-serif;margin:0 0 4px}
+.meter{margin:0 0 18px}
+.mh{display:flex;justify-content:space-between;gap:10px;font:600 17px 'Barlow Condensed',sans-serif}
+.mh output{font-size:22px;white-space:nowrap}
+.track{position:relative;height:12px;border-radius:6px;background:rgba(238,244,255,.12);margin:6px 0}
+.track .spec{position:absolute;top:0;bottom:0;background:rgba(134,227,255,.35);border-radius:6px}
+.track .mk{position:absolute;top:-5px;width:4px;height:22px;margin-left:-2px;background:var(--line);border-radius:2px;transition:left .1s}
+.st{font-size:15px;margin:0}.st.ok{color:var(--ice)}.st.warn{color:var(--warn)}.st.bad{color:var(--coral);font-weight:600}
+.note{color:var(--mute);font-size:14px}
+.search{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.search input{font:16px Barlow,sans-serif;color:var(--line);background:var(--paper2);border:1px solid rgba(238,244,255,.35);border-radius:6px;min-height:44px;padding:0 12px;width:min(100%,360px)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font:600 14px 'Barlow Condensed',sans-serif;color:var(--mute);border-bottom:1px solid rgba(238,244,255,.4);padding:8px 8px}
+td{border-bottom:1px solid rgba(238,244,255,.14);padding:8px;vertical-align:top}
+td:first-child{font:700 16px 'Barlow Condensed',sans-serif;text-align:right;width:3em}
+tbody tr{cursor:pointer}tbody tr:hover{background:rgba(238,244,255,.06)}
+td.sp{color:var(--mute)}
+.foot{color:var(--mute);font-size:14px;border-top:1px solid rgba(238,244,255,.25)}
+.foot p{max-width:90ch;margin:0 0 8px}
+@media(max-width:880px){.hint{display:block}}
+@media(max-width:600px){.grp{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;width:100%}.grp button{flex:none}}
+@media(max-width:980px){.card{position:static;width:auto;max-height:none;border-radius:0;border:0;border-top:1px solid rgba(238,244,255,.4)}.sgrid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.pt,.track .mk{transition:none}}
+.dg{margin:8px 0 4px;border-bottom:1px solid rgba(238,244,255,.25);padding-bottom:8px}
+.dgh{font:600 14px 'Barlow Condensed',sans-serif;color:var(--mute);margin:0 0 6px}
+.dgl{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.dgb{flex:none;width:92px;min-height:44px;padding:0;border:1px solid rgba(238,244,255,.35);border-radius:5px;background:#fff;color:var(--paper);display:flex;flex-direction:column;overflow:hidden;text-align:left}
+.dgb img{display:block;width:100%;height:70px;object-fit:cover;object-position:top}
+.dgb span{display:block;font:600 12px/1.2 'Barlow Condensed',sans-serif;padding:4px 5px;background:var(--paper2);color:var(--line);min-height:30px}
+.dgb:hover{border-color:var(--line)}
+.dgn{font-size:13px;color:var(--mute);margin:6px 0 0}
+.tdg{min-height:36px;white-space:nowrap}
+.vwr{position:fixed;inset:0;z-index:50;background:rgba(5,18,40,.86);display:flex;align-items:center;justify-content:center;padding:max(10px,2vw)}
+.vwr[hidden]{display:none}
+.vbox{background:var(--paper);border:1px solid rgba(238,244,255,.5);border-radius:6px;width:min(1200px,100%);height:min(94vh,100%);display:flex;flex-direction:column;overflow:hidden}
+.vh{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:12px 14px;border-bottom:1px solid rgba(238,244,255,.3)}
+.vk{margin:0 0 2px;font-size:14px;color:var(--mute)}
+.vh h3{font-size:24px}
+.vbtn{display:flex;gap:6px;align-items:center;flex:none}
+.vbtn span{font:600 15px 'Barlow Condensed',sans-serif;color:var(--mute);min-width:3.2em;text-align:center}
+.vmain{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 310px}
+.vimg{position:relative;overflow:auto;background:#fff;min-height:0}
+.vin{position:relative;margin:0 auto}
+.vin img{display:block;width:100%;height:100%;user-select:none}
+.vload[hidden]{display:none}
+.vload{position:absolute;inset:0;display:grid;place-items:center;color:#123c75;font:600 16px 'Barlow Condensed',sans-serif}
+.hl{position:absolute;width:3.6%;aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid #e8412c;border-radius:50%;box-shadow:0 0 0 3px rgba(232,65,44,.25);pointer-events:none;animation:pulse 1.6s ease-in-out 3}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(232,65,44,.12)}}
+.vleg{overflow:auto;border-left:1px solid rgba(238,244,255,.3);padding:12px 14px;font-size:15px;line-height:1.4}
+.vleg h4{font:600 15px 'Barlow Condensed',sans-serif;color:var(--mute);margin:0 0 6px}
+.vleg ol{list-style:none;margin:0 0 14px;padding:0}
+.vleg li{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:4px;padding:5px 6px;border-radius:4px;cursor:pointer}
+.vleg li:hover{background:rgba(238,244,255,.08)}
+.vleg li b{font:700 16px 'Barlow Condensed',sans-serif;text-align:right;padding-right:6px}
+.vleg li small{grid-column:2;color:var(--mute);font-size:13px}
+.vleg li.on{background:rgba(255,125,107,.18)}.vleg li.on b{color:var(--coral)}
+.vleg li.sel{outline:1px solid var(--coral)}
+.vnote{color:var(--mute);font-size:13px;margin:0 0 10px}
+.vsrc{color:var(--mute);font-size:13px;border-top:1px solid rgba(238,244,255,.2);padding-top:8px;margin:0}
+@media(max-width:760px){.vmain{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,62%) minmax(0,38%)}.vleg{border-left:0;border-top:1px solid rgba(238,244,255,.3)}.vh h3{font-size:20px}.vbtn #vz{display:none}}
+@media(prefers-reduced-motion:reduce){.hl{animation:none}}
+.fig{position:relative;min-height:340px}.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td:first-child{text-align:start;width:auto}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute);font:600 13px 'Barlow Condensed',sans-serif}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header class="band head"><div class="wrap">
+<h1>Factor YBR 125 — planta técnica</h1>
+<p class="lead">Quatro vistas em raio-X (laterais esquerda e direita, frente e traseira), com <span id="np">79</span> peças numeradas, cotas oficiais e o trajeto de cada cabo. O número de cada peça é o mesmo em todas as vistas. Toque numa peça para ver a ficha e os diagramas dela tirados do catálogo de peças e do manual do proprietário.</p>
+</div></header>
+
+<section class="band" id="sheet" style="padding-top:8px"><div class="wrap">
+<div class="tools">
+ <div class="grp" id="vw"><span>Vista</span><button data-v="esquerda" aria-pressed="true">Lateral esquerda</button><button data-v="direita" aria-pressed="false">Lateral direita</button><button data-v="frente" aria-pressed="false">Frente</button><button data-v="traseira" aria-pressed="false">Traseira</button></div>
+ <div class="grp" id="layers"><span>Camadas</span></div>
+ <div class="grp" id="side"><span>Lado</span>
+  <button data-v="all" aria-pressed="true">Ambos</button><button data-v="E" aria-pressed="false">Esquerdo</button><button data-v="D" aria-pressed="false">Direito</button></div>
+ <div class="grp" id="ver"><span>Versão</span>
+  <button data-v="ED" aria-pressed="true">ED · elétrica + disco</button><button data-v="E" aria-pressed="false">E · elétrica + tambor</button><button data-v="K" aria-pressed="false">K e K1 · pedal + tambor</button></div>
+ <button id="diag" aria-pressed="false">Seguir o caminho da embreagem</button>
+</div>
+<p class="hint">Arraste o desenho para os lados e toque nas peças.</p>
+<div class="figwrap">
+ <div class="scroller">
+  <svg id="bp" viewBox="0 0 1300 870" role="img" aria-label="Vista lateral esquerda da Factor YBR 125 com peças numeradas, cabos de comando e sistema elétrico" data-side="all">
+   <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,1.5 L10,5 L0,8.5" fill="none" stroke="#b3cbec" stroke-width="1.2"/></marker>
+    <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="#b3cbec" stroke-width="1" opacity=".55"/></pattern>
+   </defs>
+   <g id="parts"></g>
+   <g id="dims"></g>
+   <g id="balloons"></g>
+  </svg>
+ </div>
+ <aside class="card" id="card" aria-live="polite"></aside>
+</div>
+<div class="tb">
+ <div><b>Modelo</b>Yamaha Factor YBR 125 · versões K1, K, E e ED · 2014/2015</div>
+ <div><b>Motor</b>123,7 cm³ · 4 tempos SOHC · arrefecido a ar · 54 × 54 mm · 10:1 · 5 marchas</div>
+ <div><b>Dimensões e peso</b>1.950 × 745 × 1.060 mm · 105–107 kg a seco · 117–119 kg abastecida</div>
+ <div><b>Óleo</b>20W-50 API SL JASO MA · 1,0 L na troca · 1,2 L total</div>
+ <div><b>Pneus (frio)</b>2,75-18 a 25 psi · 90/90-18 a 29 psi (33 psi acima de 90 kg)</div>
+ <div><b>Folgas</b>manete da embreagem 10–15 mm · manete do freio 10–15 mm · manopla do acelerador 3–7 mm · corrente 20–30 mm</div>
+ <div><b>Ignição</b>CDI · vela NGK CR7HSA, folga 0,6–0,7 mm · marcha lenta 1.300–1.500 rpm</div>
+ <div><b>Fontes</b>Manual do proprietário U18DW6W0 · suplemento do manual de serviço 18D-F8197-W2 (2014) · catálogo de peças 1N18D-280P1</div>
+</div>
+<p class="cap">Laterais: proporções conferidas sobrepondo o desenho à foto oficial do catálogo, na mesma escala, e às cotas do manual. Frente e traseira: não há vista oficial frontal ou traseira; as alturas vêm da vista lateral, a largura total (745 mm) e os pneus são oficiais, a posição dos mostradores e comandos do guidão segue o desenho do manual do proprietário, e as demais larguras foram estimadas e conferidas, na frente, contra fotos de uma Factor 125i (geração seguinte, mesmo chassi básico), corrigindo a perspectiva. A posição dos componentes elétricos segue os mapas de localização do catálogo e as vistas do manual do proprietário (torneira, bateria, fusível e ferramentas à esquerda; filtro de ar, marcha lenta e vareta de óleo à direita). O caminho do cabo da embreagem segue a foto de ajuste do manual; os pontos exatos dos cabos, a alavanca da embreagem e o motor de partida continuam aproximados e vêm marcados assim na ficha.</p>
+</div></section>
+
+<section class="band steer" id="guidao"><div class="wrap">
+<h2>O que acontece com os cabos quando o guidão vira</h2>
+<p class="lead">Os cabos saem do guidão, que gira, e entram no quadro, que fica parado. A folga de percurso absorve o giro. Se o cabo estiver curto, fora da guia ou preso numa abraçadeira, ele estica ao virar e puxa a embreagem sozinho. Com o guidão reto a moto anda normal; virado, o motor sobe de giro e a moto não traciona.</p>
+<div class="sgrid">
+ <div class="tv">
+  <svg id="top" viewBox="0 0 640 470" role="img" aria-label="Vista de cima do guidão mostrando os cabos da embreagem e do acelerador esticando ou não conforme o guidão gira">
+   <g class="f">
+    <path class="soft" d="M244,300 C246,278 280,268 320,268 C360,268 394,278 396,300 L410,462 L230,462 Z"/>
+    <path class="o" d="M308,270 L304,462 M332,270 L336,462" style="stroke-dasharray:6 5;opacity:.6"/>
+    <circle cx="320" cy="250" r="19"/>
+    <rect x="254" y="258" width="12" height="12" rx="2"/>
+    <rect x="374" y="258" width="12" height="12" rx="2"/>
+   </g>
+   <g class="f" id="steer">
+    <ellipse class="soft" cx="320" cy="166" rx="52" ry="20"/>
+    <rect x="286" y="192" width="68" height="26" rx="5"/>
+    <circle cx="270" cy="236" r="11"/><circle cx="370" cy="236" r="11"/>
+    <path d="M252,224 L388,224 C396,236 392,258 376,264 L264,264 C248,258 244,236 252,224 Z"/>
+    <circle cx="320" cy="250" r="7"/>
+    <path class="to" d="M108,292 C168,282 230,262 290,258 L350,258 C410,262 472,282 532,292" style="stroke-width:11px"/>
+    <path class="ti" d="M108,292 C168,282 230,262 290,258 L350,258 C410,262 472,282 532,292" style="stroke-width:6px"/>
+    <rect x="78" y="284" width="54" height="18" rx="7" transform="rotate(6 105 293)"/>
+    <rect x="508" y="284" width="54" height="18" rx="7" transform="rotate(-6 535 293)"/>
+    <rect x="134" y="277" width="16" height="18" rx="3"/><rect x="490" y="277" width="16" height="18" rx="3"/>
+    <path class="to" d="M160,286 C140,276 112,266 84,262" style="stroke-width:6px"/><path class="ti" d="M160,286 C140,276 112,266 84,262" style="stroke-width:2px"/>
+    <path class="to" d="M480,286 C500,276 528,266 556,262" style="stroke-width:6px"/><path class="ti" d="M480,286 C500,276 528,266 556,262" style="stroke-width:2px"/>
+    <rect x="150" y="281" width="10" height="14" rx="2"/><rect x="468" y="268" width="20" height="14" rx="3"/>
+    <path class="o" d="M168,278 L132,200 M472,278 L508,200"/>
+    <ellipse cx="122" cy="190" rx="26" ry="11" transform="rotate(-20 122 190)"/>
+    <ellipse cx="518" cy="190" rx="26" ry="11" transform="rotate(20 518 190)"/>
+    <text x="104" y="325" text-anchor="middle">embreagem</text>
+    <text x="536" y="325" text-anchor="middle">acelerador</text>
+   </g>
+   <path id="clu" class="cb under" d=""/><path id="thu" class="cb under" d=""/>
+   <path id="clp" class="cb" d=""/><path id="thp" class="cb" d=""/>
+   <text x="320" y="24" text-anchor="middle">frente ↑</text>
+   <text x="320" y="452" text-anchor="middle">quadro e tanque (fixos)</text>
+   <text x="260" y="298" text-anchor="middle">presilha</text>
+   <text x="380" y="298" text-anchor="middle">presilha</text>
+   <text id="clw" class="tt" x="190" y="370" text-anchor="middle"></text>
+   <text id="thw" class="tt" x="450" y="370" text-anchor="middle"></text>
+  </svg>
+ </div>
+ <div class="ctl">
+  <p class="ang" id="ang">Guidão reto</p>
+  <label for="rng">Gire o guidão</label>
+  <input type="range" id="rng" min="-38" max="38" step="1" value="0">
+  <div class="row"><button data-a="-38">Batente esquerdo</button><button data-a="0">Reto</button><button data-a="38">Batente direito</button><button id="sweep">Simular curva</button></div>
+  <label>Cabo da embreagem</label>
+  <div class="row" id="mcl"><button data-m="ok" aria-pressed="true">Passagem correta</button><button data-m="bad" aria-pressed="false">Curto, esticado ou preso</button></div>
+  <label>Cabos do acelerador</label>
+  <div class="row" id="mth"><button data-m="ok" aria-pressed="true">Passagem correta</button><button data-m="bad" aria-pressed="false">Curto, esticado ou preso</button></div>
+  <div class="meter"><div class="mh"><span>Folga na manete da embreagem</span><output id="vcl">12 mm</output></div>
+   <div class="track"><div class="spec" style="left:62.5%;width:31.25%"></div><div class="mk" id="kcl"></div></div><p class="st" id="scl"></p></div>
+  <div class="meter"><div class="mh"><span>Folga na manopla do acelerador</span><output id="vth">5 mm</output></div>
+   <div class="track"><div class="spec" style="left:18.75%;width:25%"></div><div class="mk" id="kth"></div></div><p class="st" id="sth"></p></div>
+  <p class="note">Simulação ilustrativa: a geometria é simplificada e os números servem para mostrar a tendência, não para medir. Faixa azul = especificação do manual.</p>
+ </div>
+</div>
+</div></section>
+
+<section class="band" id="lista"><div class="wrap">
+<h2>Lista de peças</h2>
+<div class="search"><input id="q" type="search" placeholder="Buscar peça, código ou local" aria-label="Buscar peça"><span class="note" id="cnt"></span></div>
+<div class="scroll"><table class="stack" id="tbl"><thead><tr><th>Nº</th><th>Peça</th><th>Sistema</th><th>Lado</th><th>Onde fica</th><th>Especificação · código</th><th>Diagramas</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<footer class="band foot"><div class="wrap">
+<p>Fontes: Manual do Proprietário Factor YBR125K1/K/E/ED (U18DW6W0, Yamaha Motor da Amazônia), Suplemento do Manual de Serviço Factor YBR125K1/K/E/ED 2014 (18D-F8197-W2, Yamaha Motor da Amazônia) e Catálogo de Peças YBR125E/ED/K/K1 (1N18D-280P1, 2013). Especificações e códigos copiados dessas fontes; confira o código pelo chassi antes de comprar.</p>
+<p>Os diagramas das fichas são reproduzidos do catálogo de peças e do manual do proprietário da Yamaha, para consulta pessoal. Os números destacados em vermelho foram localizados automaticamente no desenho; confira pela legenda ao lado.</p>
+<p>O desenho é esquemático. Dimensões e ângulos seguem as cotas do manual, e o contorno foi ajustado sobre a foto lateral do catálogo. O lado de cada peça foi conferido pelas fotos (lado direito), pelos nomes do catálogo (ex.: disco "DIR.") e pelo manual (bateria e relés atrás do painel lateral esquerdo). Onde não houve confirmação, a ficha diz "posição aproximada".</p>
+</div></footer>
+
+<div class="vwr" id="vwr" hidden role="dialog" aria-modal="true" aria-labelledby="vt">
+ <div class="vbox">
+  <header class="vh"><div><p class="vk" id="vk"></p><h3 id="vt"></h3></div>
+   <div class="vbtn"><button id="vz" aria-pressed="false">Ampliar</button><button id="vp" aria-label="Diagrama anterior">‹</button><span id="vc"></span><button id="vn" aria-label="Próximo diagrama">›</button><button id="vx" aria-label="Fechar">×</button></div></header>
+  <div class="vmain"><div class="vimg" id="vimg"><div class="vin" id="vin"><img id="vim" alt=""><div id="vhl"></div><div class="vload" id="vld">Carregando o diagrama…</div></div></div><aside class="vleg" id="vleg"></aside></div>
+ </div>
+</div>
+<script type="application/json" id="figdata">{"c":{"1":{"t":"Cilindro","w":1100,"h":1551,"p":10,"i":[["1","Cabeçote do cilindro 1","18D-E1111-10"],["2","Guia da válvula 1","2UJ-11133-10"],["3","Guia da válvula 2","22F-11134-10"],["4","Anel trava","93440-10109"],["5","Parafuso hexagonal","90153-06803"],["6","Gaxeta","90430-06014"],["7","Tampa lateral do cabeçote 3","5VL-E1185-10"],["8","Anel de borracha","93210-79200"],["9","Parafuso flange","9502M-06020"],["10","Tampa lateral do cabeçote 2","5HH-E1186-00"],["11","Anel de borracha","93210-44800"],["12","Parafuso flange","90105-08724"],["13","Arruela plana","90201-088C3"],["14","Vela de ignição (ngk cr7hsa)","94700-00834"],["15","Gaxeta cabeçote do cilindro 1","5HH-E1181-00"],["16","Pino guia","99530-10114"],["17","Parafuso hexagonal interno","90110-06W02"],["18","Cilindro (std)","18D-E1310-00"],["19","Gaxeta do cilindro","5HH-E1351-00"],["20","Anel de borracha","93210-57800"]],"pos":{"4":[[8.03,29.27],[41.62,12.92],[47.61,22.65]],"14":[[13.44,18.67]],"3":[[13.44,29.49]],"5":[[17.34,27.68]],"10":[[18.42,49.04],[47.07,2.11]],"6":[[21.24,25.16]],"12":[[31.47,4.24]],"13":[[36.87,9.72]],"15":[[37.18,58.27]],"16":[[37.45,52.11],[61.31,46.58]],"2":[[41.66,16.27]],"19":[[66.87,91.27]],"8":[[76.37,31.68]],"7":[[89.19,31.76]]}},"5":{"t":"Bomba de óleo","w":1100,"h":1466,"p":15,"i":[["1","Bomba de óleo completa","5VL-E3300-01"],["2","Engrenagem impulsora da bomba","5VL-E3325-00"],["3","Anel trava","99002-05600"],["4","Arruela plana","90201-07641"],["5","Arruela conica","90208-07052"],["6","Gaxeta da tampa da bomba","5HH-E3329-00"],["7","Parafuso","90155-06800"],["8","Tampão do dreno","90340-12097"],["9","Gaxeta","4YS-E1198-00"],["10","Filtrador de óleo","5HH-E3411-01"],["11","Engrenagem de tração da bomba","5VL-E3324-00"],["12","Filtro rotativo","5VL-E3451-00"]],"pos":{"3":[[4.59,21.64]],"1":[[7.41,32.99]],"5":[[10.99,24.1]],"2":[[16.37,14.56]],"7":[[18.47,39.93]],"4":[[24.0,29.74],[72.08,43.76]],"6":[[38.86,38.29]],"8":[[65.54,94.61]],"12":[[44.92,1.92]],"11":[[52.03,4.91]],"10":[[30.89,51.1]]}},"6":{"t":"Admissão","w":1100,"h":1489,"p":16,"i":[["1","Junção de carburação 1","18D-E3586-00"],["2","Anel de borracha","93210-30800"],["3","Parafuso","9131M-06020"],["4","Braçadeira do tubo","90450-44062"],["5","Filtro de ar completo","18D-E4410-30"],["6","Caixa do filtro de ar 1","18D-E4411-10"],["7","Tampa da caixa do filtro 1","18D-E4412-10"],["8","Elemento do filtro de ar comp.","18D-E4450-00"],["9","Elemento do filtro de ar 3","18D-E447F-00"],["10","Junção da caixa do filtro 1","18D-E4453-00"],["11","Duto","18D-E4437-00"],["12","Vedação","5HH-E4452-00"],["13","Vedação","5HH-E4462-00"],["14","Parafuso","98512-06025"],["15","Tubo de dreno","5HH-E443E-01"],["16","Presilha","90467-15012"],["17","Vedação","5HH-E4462-10"],["18","Arruela plana","92902-06600"],["19","Mola","18D-E4487-00"],["20","Parafuso","97002-06016"],["21","Arruela plana","90201-06557"],["22","Braçadeira","5LW-13575-01"]],"pos":{"2":[[10.0,88.46]],"7":[[12.28,46.5]],"1":[[15.0,82.48]],"12":[[17.61,49.46]],"5":[[20.29,61.52]],"4":[[21.21,76.29]],"13":[[24.38,51.66]],"3":[[34.71,90.49]],"22":[[44.96,73.66]],"8":[[47.54,12.28]],"15":[[54.93,73.09]],"16":[[64.71,68.41]],"6":[[79.74,67.57]],"19":[[71.32,6.82]],"14":[[7.43,21.32]],"18":[[12.57,23.47]],"11":[[93.27,21.32]],"17":[[44.52,55.32]],"10":[[37.72,59.42]],"20":[[58.79,81.91]],"21":[[64.08,84.27]]}},"7":{"t":"Carburador","w":1100,"h":1511,"p":17,"i":[["1","Carburador completo 1","18D-E4901-20"],["2","Diafragma","5LW-24411-00"],["3","Válvula de aceleração 1","18D-14112-00"],["4","Mola","18D-14589-10"],["5","Kit de agulha","18D-1490J-00"],["6","Pulverizador principal","5P0-14141-13"],["7","Fixador","18D-14261-10"],["8","Boia","5HK-14985-00"],["9","Giclê principal de ar (#130)","3G2-14231-26"],["10","Anel de borracha","5YP-14561-00"],["11","Parafuso","5YP-14429-00"],["12","Sensor aceleração conj.","18D-H5885-00"],["13","Anel de borracha","583-14561-00"],["14","Anel de borracha","22U-14561-00"],["15","Anel de borracha","5HK-14147-00"],["16","Pino da boia","353-14186-00"],["17","Parafuso","98502-04008"],["18","Tubo","18D-14197-00"],["19","Tampão de dreno","5LW-14191-00"],["20","Rede de filtro","5LW-14994-00"],["21","Kit de partida","18D-1410A-00"],["22","Parafuso","98507-05008"],["23","Jogo, parafuso de regulagem","5YY-14103-00"],["24","Parafuso cabeca panela","98507-04014"],["25","Kit parafuso piloto","18D-14105-10"],["26","Tubo de dreno","18D-14196-00"],["27","Giclê piloto (# 20)","5P0-14142-20"],["28","Agulha","5LW-14150-00"],["29","Parafuso do pulverizador","7RA-14162-00"],["30","Presilha do tubo","22F-14139-00"],["31","Arruela","256-14956-01"],["32","Arruela trava","92907-08100"],["33","Arruela","3SP-14128-00"],["34","Anel","3SP-14194-00"],["35","Gaxeta","18D-14126-00"],["36","Espaçador","18D-14264-00"],["37","Parafuso","3SP-14216-00"],["38","Alavanca do afogador","18D-14276-00"],["39","Suporte","18D-14867-00"]],"pos":{"21":[[23.48,11.96]],"6":[[39.47,43.49]],"7":[[39.61,48.65]],"2":[[51.71,13.36]],"8":[[51.82,57.18]],"3":[[52.41,8.21]],"23":[[53.23,48.81],[19.99,54.97]],"15":[[57.6,69.95]],"24":[[63.17,83.56],[32.01,72.76],[30.75,85.77]],"12":[[68.29,37.34]],"1":[[75.33,40.2]],"34":[[83.64,54.99]],"5":[[92.95,27.29]],"4":[[93.06,18.06],[62.31,35.99]],"22":[[95.14,40.79]],"18":[[69.73,16.63]],"20":[[61.16,34.31]],"39":[[88.98,38.2]],"13":[[39.28,45.52]],"27":[[31.45,48.46]],"35":[[89.87,49.33]],"14":[[39.32,51.81]],"25":[[58.94,52.86]],"38":[[93.29,52.92]],"33":[[82.08,57.48]],"16":[[58.01,59.64]],"32":[[80.27,59.4]],"37":[[76.41,64.09]],"36":[[78.56,61.64]],"17":[[61.09,64.79]],"19":[[24.18,80.29]],"30":[[36.91,87.85]],"31":[[48.59,88.07]],"26":[[36.09,90.85]],"29":[[54.15,90.44]]}},"8":{"t":"Escapamento","w":1100,"h":1519,"p":19,"i":[["1","Silenciador completo 1","18D-E4703-40"],["2","Protetor do silenciador","18D-E4758-20"],["3","Parafuso","98980-06014"],["4","Parafuso","90111-06015"],["5","Ilho de borracha","90480-12817"],["6","Espaçador","90387-06023"],["7","Amortizador de localização 1","2TY-F4181-00"],["8","Arruela plana","90201-062G3"],["9","Gaxeta do tubo de escape","5VL-E4613-00"],["10","Parafuso","9131M-06020"],["11","Parafuso flange","95812-08020"],["12","Arruela plana","90201-08873"],["13","Placa 3","18D-E113F-00"],["14","Gaxeta","5HH-E4815-00"],["15","Parafuso flange","9502M-06016"],["16","Mangueira curvada 1","3D9-E4881-00"],["17","Presilha","90468-08104"],["18","Presilha","90467-19065"],["19","Tubo 3","18C-E4873-00"],["20","Presilha","90467-18806"],["21","Mangueira curvada 2","18C-E4882-00"],["22","Sistema de indução de ar","18D-E4803-00"],["23","Parafuso","92017-06012"],["24","Mangueira curvada 3","3D9-E4883-00"],["25","Presilha","90467-14015"],["26","Ilho de borracha","90480-20M05"]],"pos":{"23":[[9.03,5.36]],"26":[[10.32,34.03]],"22":[[16.97,4.46]],"18":[[23.89,33.04]],"25":[[24.19,2.87],[39.61,8.59],[18.22,17.37]],"3":[[25.77,64.06]],"8":[[28.99,65.4]],"16":[[30.16,31.02]],"6":[[32.2,66.77]],"5":[[35.37,68.05]],"12":[[37.19,50.96]],"4":[[47.73,52.22],[63.53,41.11]],"7":[[66.93,54.43]],"1":[[84.2,66.33]],"2":[[90.7,36.95]],"24":[[39.61,4.29]],"15":[[40.82,20.62]],"21":[[7.29,25.63]],"13":[[43.2,23.8]],"17":[[36.17,28.72]],"14":[[45.58,26.94]],"20":[[10.39,30.5]],"19":[[10.85,42.81]],"11":[[32.01,48.82]],"10":[[7.22,77.82]]}},"9":{"t":"Carcaça do motor","w":1100,"h":1563,"p":20,"i":[["1","Carcaça do motor completa","5HH-E5150-41"],["2","Tubo de respiro 2","4FP-E1167-00"],["3","Tubo de respiro 1","5HH-E1166-00"],["4","Presilha","90467-13858"],["5","Suporte","18D-E5118-00"],["6","Pino guia","99530-10114"],["7","Parafuso flange","90105-068A8"],["8","Parafuso flange","90105-068A9"],["9","Parafuso flange","90105-068B1"],["10","Pino guia","99530-10114"],["11","Fixador do cabo da embreagem","18D-E5441-00"]],"pos":{"7":[[9.44,31.93]],"1":[[22.84,79.77]],"2":[[24.28,30.37]],"4":[[25.87,26.46],[37.88,12.96]],"6":[[27.74,72.85],[46.54,53.39]],"3":[[31.7,15.83]],"10":[[39.51,64.22],[56.25,51.04]],"5":[[70.59,91.47]],"11":[[76.11,37.67]],"8":[[75.84,94.94],[85.55,45.3],[92.46,83.08]]}},"10":{"t":"Tampa da carcaça 1","w":1100,"h":1525,"p":21,"i":[["1","Tampa da carcaça 1","18D-E5411-00"],["2","Gaxeta da tampa da carcaça 1","5HH-E5451-00"],["3","Pino guia","99530-10114"],["4","Parafuso flange","95022-06035"],["5","Parafuso flange","95022-06045"],["6","Tampão do dreno","90340-14W02"],["7","Anel de borracha","93210-14800"],["8","Tampão do dreno","90340-32W03"],["9","Anel de borracha","93210-32800"],["10","Placa","5HH-E5191-00"],["11","Parafuso","9851M-06010"],["12","Tampa da caixa da corrente","18D-E5418-00"],["13","Parafuso","98902-06016"],["14","Tampa da carcaça 2","5HH-E5421-20"],["15","Gaxeta da tampa da carcaça 2","5HH-E5461-00"],["16","Pino guia","99530-10114"],["17","Parafuso","91380-06035"],["18","Parafuso flange","95022-06035"],["19","Parafuso flange","95022-06045"],["20","Tampão do nível de óleo","5HH-E5362-00"],["21","Anel de borracha","93210-19123"],["22","Retentor de óleo","93101-10800"],["23","Parafuso flange","90105-068A7"]],"pos":{"20":[[8.69,22.26]],"17":[[8.65,37.28]],"11":[[14.51,46.16]],"3":[[15.76,87.44],[43.65,52.07]],"22":[[19.09,45.23]],"10":[[20.41,48.91]],"19":[[20.6,6.4],[33.22,46.57]],"18":[[27.14,7.0]],"5":[[26.42,96.57],[68.93,56.92]],"2":[[36.28,49.65]],"4":[[39.23,98.17]],"16":[[43.16,16.16],[62.55,26.29]],"1":[[52.99,53.84]],"7":[[55.93,77.28]],"14":[[57.82,3.43]],"8":[[57.67,91.74]],"6":[[60.39,79.65]],"23":[[68.44,79.97]],"12":[[85.22,91.14]],"15":[[90.36,14.74]],"13":[[96.94,83.79]]}},"11":{"t":"Partida","w":1100,"h":1364,"p":22,"i":[["1","Eixo de arranque completo","5LX-15660-00"],["2","Engrenagem da partida","5LX-15641-00"],["3","Presilha","90468-26048"],["4","Arruela plana ( 0.5t)","90201-202L3"],["5","Roda da catraca","5LX-E5671-00"],["6","Mola de torcao","90508-26667"],["7","Espaçador","18D-E5666-00"],["8","Engrenagem louca da partida","5LX-15651-00"],["9","Arruela plana","90201-177G4"],["10","Anel trava","99009-17400"],["11","Pedal de partida completo","18D-E5620-00"],["12","Capa do pedal de partida","47V-E5618-00"],["13","Porca","90179-12813"],["14","Retentor de óleo","93109-20014"]],"pos":{"7":[[2.44,54.94],[75.22,46.98]],"6":[[8.56,57.88]],"4":[[15.13,60.78],[27.5,66.3]],"2":[[21.19,63.59]],"5":[[34.39,69.41]],"3":[[41.7,72.74]],"14":[[60.1,31.5]],"11":[[30.99,2.56]],"12":[[21.86,12.33]],"13":[[47.15,26.2]],"10":[[39.84,34.78]]}},"13":{"t":"Embreagem","w":1100,"h":1456,"p":24,"i":[["1","Engrenagem motora primária","5RE-16111-00"],["2","Chaveta direta (5mmx16mm)","90282-05001"],["3","Arruela plana","90201-122H1"],["4","Porca","90179-12813"],["5","Engrenagem movida completa","18D-E6150-00"],["6","Placa de encosto 1","5RM-E6154-00"],["7","Cubo de embreagem","5RM-E6371-00"],["8","Placa de fricção","5HH-E6321-00"],["9","Placa de embreagem 1","5RM-E6324-00"],["10","Placa de pressão 1","5RM-E6351-00"],["11","Mola da embreagem","5RM-E6333-00"],["12","Parafuso de fixação da mola","5RM-E6337-00"],["13","Placa impulsora","5RM-E6358-00"],["14","Haste impulsora 1","5RM-E6356-00"],["15","Arruela","5RM-E6628-00"],["16","Porca trava da embreagem","5RM-E6377-00"],["17","Arruela trava","90215-12211"],["18","Porca","90170-12060"],["19","Esfera","93503-16802"],["20","Haste impulsora 2","18D-E6357-00"],["21","Alavanca impulsora completa","5VL-E6381-02"],["22","Mola de torcao","90508-16802"],["23","Retentor de óleo","93102-12224"],["24","Anel trava","99009-20500"]],"pos":{"15":[[6.49,21.32]],"7":[[10.7,73.63]],"6":[[25.42,70.15]],"5":[[31.48,82.55]],"8":[[49.63,13.85],[62.51,19.65],[73.84,24.11],[82.99,28.34],[93.1,32.64]],"20":[[61.77,85.81]],"4":[[67.49,3.12]],"3":[[72.84,5.38]],"23":[[86.35,96.18]],"24":[[87.2,93.59]],"21":[[91.18,81.19]],"18":[[91.51,44.01]],"12":[[16.49,1.92]],"11":[[22.95,4.96]],"10":[[38.86,10.28]],"2":[[89.63,12.07]],"16":[[3.06,19.7]],"14":[[11.07,23.86]],"13":[[29.56,32.8]],"17":[[95.87,45.9]],"19":[[51.99,81.52]],"22":[[88.71,90.19]]}},"14":{"t":"Transmissão","w":1100,"h":1470,"p":25,"i":[["1","Eixo principal","5HH-E7411-20"],["2","Engrenagem motora da 5a","5HH-E7151-10"],["3","Engrenagem motora da 2a","5HH-E7121-10"],["4","Engrenagem motora da 3a","5HH-E7131-10"],["5","Engrenagem motora da 4a","5HH-E7141-10"],["6","Arruela plana (1.0t)","90201-20266"],["7","Anel trava","93410-20038"],["8","Rolamento","93306-201X3"],["9","Rolamento","93306-203YG"],["10","Placa da tampa","5HH-E7471-00"],["11","Parafuso","9851M-06014"],["12","Eixo secundário","5LX-E7402-00"],["13","Engrenagem motora da 5a","5HH-E7251-10"],["14","Engrenagem movida da 2a","5HH-E7221-10"],["15","Engrenagem movida da 3a","5LX-E7231-00"],["16","Arruela trava","90214-19002"],["17","Anel trava","93410-22039"],["18","Engrenagem movida da 4a","5LX-E7241-00"],["19","Engrenagem movida da 1a","5LX-E7211-00"],["20","Escapador 1","5LX-E7258-00"],["21","Arruela plana","90201-177G4"],["22","Arruela plana","90201-20272"],["23","Rolamento","93306-204X8"],["24","Retentor de óleo","93102-20143"],["25","Rolamento","93306-203XD"],["26","Pinhão (14d)","93822-14043"],["27","Fixador do pinhão","4AN-E7456-00"],["28","Parafuso flange","9502M-06010"]],"pos":{"25":[[3.21,40.8]],"21":[[8.99,43.28],[26.51,50.95]],"19":[[15.25,46.1]],"12":[[17.11,71.0]],"10":[[19.28,4.94]],"20":[[20.62,48.58]],"18":[[31.21,53.23]],"14":[[34.75,78.95]],"17":[[38.63,56.47]],"13":[[43.36,82.93]],"16":[[44.11,58.48]],"1":[[47.35,15.06]],"15":[[50.07,60.93]],"23":[[57.31,88.54]],"5":[[60.18,20.66]],"24":[[65.85,92.08]],"6":[[66.22,23.34]],"7":[[71.29,25.43]],"26":[[73.9,95.82]],"4":[[75.91,27.52]],"27":[[82.77,94.98]],"3":[[82.33,30.2]],"2":[[91.5,34.02]],"8":[[97.61,38.68]],"22":[[50.11,85.64]],"28":[[90.94,94.67]]}},"16":{"t":"Eixo de mudança","w":1100,"h":1257,"p":28,"i":[["1","Alavanca limitadora conj.","5HH-E8140-00"],["2","Mola","5HH-E8337-00"],["3","Parafuso","90109-063F7"],["4","Retentor de óleo","93101-12173"],["5","Mola de torcao","90508-32W15"],["6","Anel trava","99001-10600"],["7","Eixo de mudança conj.","5VL-E8101-02"],["8","Pino","93608-30839"],["9","Pedal de câmbio conj.","18D-E8110-00"],["10","Capa do pedal","1KL-E8113-00"],["11","Parafuso","9702M-06020"]],"pos":{"3":[[11.76,36.14]],"1":[[20.97,42.21]],"8":[[29.5,16.88]],"2":[[34.5,38.57]],"7":[[54.33,3.9]],"5":[[73.49,13.46]],"6":[[81.01,17.83]],"4":[[87.48,20.96]],"10":[[85.21,64.15]]}},"17":{"t":"Chassi","w":1100,"h":1403,"p":29,"i":[["1","Quadro completo","18D-F1110-60"],["2","Suporte do motor 2","5HH-F1316-00-33"],["3","Parafuso flange","95812-10080"],["4","Parafuso flange","90105-08874"],["5","Porca flange","95702-10500"],["6","Porca flange","95702-08500"],["7","Suporte do motor 3","5HH-F1317-00-33"],["8","Suporte do motor 5","18D-F1318-00"],["9","Parafuso flange","90105-088E4"],["10","Parafuso flange","90105-088E5"],["11","Porca flange","95702-08500"],["12","Parafuso flange","90105-08873"],["13","Parafuso flange","90105-088E6"],["14","Porca flange","95702-08500"],["15","Arruela plana","90201-08840"],["16","Etiqueta de fabricação local","4VW-F111M-04"],["17","Jogo de ferramentas","5VL-F8100-01"],["18","Cinta","5HH-F811G-00"],["19","Manual do proprietário","18D-F8199-W6"],["20","Etiqueta de emissão","21D-F111F-10"]],"pos":{"5":[[4.58,72.18]],"6":[[10.91,60.73]],"2":[[12.28,79.41]],"1":[[13.77,28.54],[37.76,30.99]],"3":[[28.53,83.14]],"8":[[28.68,25.49]],"15":[[38.33,57.98]],"4":[[38.67,73.01]],"18":[[61.02,12.37]],"13":[[63.23,70.38]],"12":[[68.76,62.91]],"7":[[70.63,47.1]],"9":[[73.3,58.58]],"17":[[41.57,3.11]],"19":[[26.62,8.85]],"11":[[23.49,23.22],[33.94,56.46]],"16":[[3.47,38.11]],"10":[[78.26,50.48]],"20":[[4.39,59.09]],"14":[[31.43,65.03]]}},"18":{"t":"Para-lama","w":1100,"h":1517,"p":30,"i":[["1","Para-lama dianteiro","18D-F1511-20-33"],["2","Fixador do para-lama dianteiro","18D-F1513-00"],["3","Espaçador","90387-068D2"],["4","Parafuso flange","95822-06020"],["5","Fixador do cabo","5HH-F1518-01"],["6","Para-lama traseiro","18D-F1611-02"],["7","Porca mola","90183-05042"],["8","Parafuso com arruela","90119-06137"],["9","Tubo","90445-08838"]],"pos":{"3":[[10.85,35.89],[34.09,46.71]],"6":[[12.74,62.58]],"4":[[17.72,45.75],[23.32,48.19]],"8":[[33.11,88.71],[68.44,26.99],[89.27,33.97]],"2":[[40.82,31.37]],"1":[[58.05,5.4]],"7":[[66.55,67.92],[82.43,57.48]],"5":[[72.18,14.52]]}},"19":{"t":"Tampa lateral","w":1100,"h":1571,"p":31,"i":[["1","Tampa lateral 1","18D-F1711-10"],["2","Tampa lateral 2","18D-F1721-10"],["3","Ilho de borracha","90480-13567"],["4","Amortizador de localização 1","5HH-F1778-00"],["5","Trava da tampa lateral conj.","5VL-F1708-01"],["6","Porca","90170-22850"],["7","Ilho de borracha","90480-24186"],["8","Arruela plana (t=1.0)","90201-225A4"],["9","Parafuso","98902-06020"],["10","Arruela plana","90201-06804"],["11","Caixa da bateria","18D-F177G-10"],["12","Amortizador","18D-F174X-00"],["13","Amortizador","5HH-F1746-00"],["14","Parafuso","97002-06014"],["15","Arruela plana","90201-06804"],["16","Emblema yamaha","18D-F153E-00"],["17","Etiqueta yamalube","5HH-F178A-00"]],"pos":{"2":[[6.0,52.8]],"16":[[15.76,40.09],[89.88,67.71]],"9":[[19.1,76.28]],"3":[[40.98,70.32],[44.94,71.99]],"1":[[48.55,90.8]],"12":[[52.67,4.7]],"6":[[62.47,91.05]],"5":[[63.45,97.06]],"4":[[64.67,38.63],[87.65,49.29]],"8":[[68.59,84.6]],"7":[[72.75,86.27]],"13":[[86.71,29.54]],"15":[[88.82,13.07]],"14":[[96.0,15.4]],"11":[[41.45,18.15]],"17":[[5.92,68.4]],"10":[[25.18,78.75]]}},"20":{"t":"Garfo traseiro. suspensão 1","w":1100,"h":1535,"p":32,"i":[["1","Garfo traseiro completo","18D-F2110-00"],["2","Bucha solida","90381-18800"],["3","Bucha 1","5HH-F2123-00"],["4","Tampa de encosto 1","5HH-F2128-00"],["5","Retentor de óleo","93109-18W06"],["6","Calço","5L9-F2127-00"],["7","Eixo do pivo","5VL-F2141-01"],["8","Porca auto-travante","95602-12200"],["9","Arruela plana","90201-14808"],["10","Vedador do protetor","18D-F2151-00"],["11","Capa da corrente","5HH-F2311-11"],["12","Parafuso","98512-06012"],["13","Arruela plana","90201-06804"],["14","Etiqueta de pressão do pneu","18D-F1668-20"],["15","Amortecedor traseiro conj.","5HH-F2210-10"],["16","Arruela plana","90201-10838"],["17","Porca coroa","90176-10804"]],"pos":{"8":[[8.1,38.75]],"4":[[13.26,40.88],[52.94,90.53]],"1":[[18.43,76.26]],"2":[[19.15,43.29],[36.66,83.82],[87.5,56.65]],"5":[[24.31,78.7],[29.2,47.45]],"3":[[24.46,45.48],[29.51,80.83]],"14":[[26.53,33.43]],"6":[[48.59,88.69]],"13":[[57.76,15.12],[14.6,36.12]],"9":[[57.53,92.39]],"7":[[68.2,96.85]],"11":[[26.64,10.38]],"12":[[63.8,17.61],[19.92,38.31]],"15":[[45.53,28.42],[90.25,46.19]],"17":[[28.02,41.48],[93.0,68.37]],"16":[[32.65,43.37],[89.18,66.79]],"10":[[43.27,86.56]]}},"21":{"t":"Mesa do guidão","w":1100,"h":1504,"p":33,"i":[["1","Pista de esferas 2","1KL-F3412-00"],["2","Pista de esferas 1","4FP-F3411-00"],["3","Pista de esferas 2","4FP-F3412-00"],["4","Jogo de esferas","5VL-F341E-00"],["5","Capa da pista de esfera 2","4GU-F3416-00"],["6","Porca","90179-25806"],["7","Arruela especial","5HH-F3418-00"],["8","Arruela plana","90202-26142"],["9","Mesa do guidão completa","18D-F3435-00-33"],["10","Parafuso flange","95022-08040"],["11","Porca coroa","90176-22801"],["12","Fixador superior do guidão","3V9-F3441-00"],["13","Parafuso flange","95022-08035"],["14","Fixador do farol","18D-F3174-10"],["15","Parafuso flange","95822-06012"],["16","Amortizador 1","18D-F317J-00"],["17","Guia do cabo","18D-F3389-00"],["18","Parafuso flange","95822-06012"],["19","Emblema","5HH-F3395-00"],["20","Parafuso","98512-05016"],["21","Arruela plana","90201-05802"]],"pos":{"19":[[11.04,47.49]],"21":[[17.33,53.62]],"4":[[46.65,76.28],[59.79,48.55]],"1":[[48.4,72.3]],"16":[[54.61,9.3],[33.28,2.0]],"3":[[58.11,52.14]],"2":[[61.31,45.46]],"5":[[62.83,42.34]],"6":[[64.39,38.95],[67.21,33.1]],"17":[[66.37,93.57]],"8":[[65.96,35.72]],"7":[[68.74,29.84]],"13":[[72.96,5.51],[78.98,5.9],[91.62,10.19],[96.08,10.77]],"11":[[83.89,2.09]],"14":[[14.28,8.44]],"10":[[55.67,14.59],[87.74,37.95]],"12":[[66.6,13.84],[95.77,21.77]],"15":[[4.8,37.36],[9.56,39.42]],"20":[[36.37,62.47]],"18":[[43.45,96.41]]}},"22":{"t":"Garfo dianteiro 1","w":1100,"h":1563,"p":34,"i":[["1","Garfo dianteiro conj. (esq.)","18D-F3102-02"],["2","Tubo externo completo","3D9-F3106-10"],["3","Retentor de óleo do garfo","4GU-F3145-00"],["4","Anel trava","5AP-F3153-00"],["5","Protetor de poeira","4GU-F3144-00"],["6","Tubo interno completo 1","5HH-F3110-22"],["7","Cilindro completo do garfo","5VL-F3170-01"],["8","Válvula de pressão do óleo","4GU-F3173-01"],["9","Guarnição","4TU-F3479-00"],["10","Parafuso 2","5LK-F3356-01"],["11","Mola do garfo dianteiro","5VL-F3141-40"],["12","Arruela","5AP-F3427-00"],["13","Espaçador","5HH-F3118-10"],["14","Parafuso, capa","5VL-F3111-11"],["15","Anel de borracha","5AP-F3147-00"],["16","Capa do garfo dianteiro","5VL-F3168-00"],["17","Garfo dianteiro conj. (dir.)","18D-F3103-02"],["18","Tubo externo completo (dir.)","3D9-F3107-10"],["19","Retentor de óleo do garfo","4GU-F3145-00"],["20","Anel trava","5AP-F3153-00"],["21","Protetor de poeira","4GU-F3144-00"],["22","Tubo interno completo 1","5HH-F3110-22"],["23","Cilindro completo do garfo","5VL-F3170-01"],["24","Válvula de pressão do óleo","4GU-F3173-01"],["25","Guarnição","4TU-F3479-00"],["26","Parafuso 2","5LK-F3356-01"],["27","Mola do garfo dianteiro","5VL-F3141-40"],["28","Arruela","5AP-F3427-00"],["29","Espaçador","5HH-F3118-10"],["30","Parafuso, capa","5VL-F3111-11"],["31","Anel de borracha","5AP-F3147-00"],["32","Capa do garfo dianteiro","5VL-F3168-00"],["33","Suporte inferior completo","5VL-F3340-01"],["34","Pista de esferas 1","4FP-F3411-10"],["35","Parafuso flange","90105-10W16"]],"pos":{"21":[[19.61,8.39],[86.3,52.0]],"7":[[30.7,65.68],[37.21,52.37],[68.62,31.68],[97.92,58.84]],"23":[[41.56,84.21]],"27":[[49.81,64.96]],"28":[[52.8,58.52]],"29":[[57.12,49.65]],"31":[[61.05,41.37]],"16":[[61.62,32.24]],"30":[[62.68,38.5]],"26":[[64.08,94.01]],"25":[[65.06,90.81]],"19":[[82.06,57.59]],"18":[[93.6,60.33],[94.85,93.72]],"35":[[30.02,17.97],[42.81,30.56]],"17":[[16.88,18.9],[16.35,53.65]],"34":[[62.94,22.92]]}},"23":{"t":"Tanque de combustível","w":1100,"h":1528,"p":36,"i":[["1","Tanque de combustível comp.","18D-F4110-20-33"],["2","Protetor do tanque","18C-F4141-00"],["3","Parafuso com arruela","90119-05193"],["4","Porca","90179-05849"],["5","Amortizador da tampa lateral","1S4-F411J-00"],["6","Moldura do tanque 1","18D-F418B-10"],["7","Moldura do tanque","18C-F4188-00"],["8","Moldura do tanque","18C-F4188-10"],["9","Etiqueta de atenção","22D-F118K-00"],["10","Marca (emblema ) 1","5LX-F4235-00"],["11","Amortizador de localização 1","5HH-F4181-00"],["12","Amortizador de localização 3","18D-F4183-00"],["13","Amortizador de localização 2","5HH-F4182-00"],["14","Arruela plana","90201-08569"],["15","Parafuso","97022-08016"],["16","Torneira combustível conj. 1","18D-F4500-01"],["17","Vedação da torneira","18D-F4534-00"],["18","Parafuso","9850L-03008"],["19","Gaxeta","18D-F4512-00"],["20","Válvula","5HH-F4523-00"],["21","Alavanca da torneira","18D-F4524-00"],["22","Parafuso","90157-03122"],["23","Parafuso","98902-06016"],["24","Arruela plana","90202-06W01"],["25","Tampa do tanque conj.","5VL-F4602-10"],["26","Tubo de combustível 1","18D-24311-00"],["27","Presilha","90467-09W06"],["28","Tomada de ar esquerda 1","18D-F137W-20-33"],["29","Tomada de ar direita 2","18D-F137X-20-33"],["30","Parafuso flange","95802-06016"],["31","Ilho de borracha","90480-15878"],["32","Fixador","18D-F4216-10"],["33","Porca mola","90183-06802"],["34","Parafuso flange","95802-06016"],["35","Espaçador","90560-06244"],["36","Ilho de borracha","90480-01868"],["37","Gráfico 1","18D-F137N-20"],["38","Gráfico 2","18D-F137P-20"]],"pos":{"30":[[5.19,83.12],[40.23,88.09]],"31":[[8.94,81.49],[44.02,85.44]],"11":[[19.92,48.94],[4.05,40.27]],"35":[[21.78,83.37]],"5":[[30.23,17.67],[73.79,41.47]],"6":[[39.73,76.58]],"3":[[39.92,51.74],[94.62,80.4]],"2":[[41.06,2.86],[93.9,20.07]],"8":[[43.48,47.19]],"4":[[43.48,57.58],[88.75,72.16]],"32":[[51.78,67.04]],"24":[[55.49,55.86]],"33":[[63.11,72.74],[39.05,63.44]],"16":[[68.48,63.66]],"19":[[70.08,46.48]],"17":[[75.0,53.74]],"1":[[75.34,8.32]],"18":[[84.58,57.39]],"21":[[94.13,63.06]],"15":[[94.81,8.78]],"27":[[96.4,56.46],[81.02,50.08]],"25":[[67.46,2.59]],"13":[[93.18,15.43]],"7":[[9.36,35.39]],"12":[[90.11,41.06]],"26":[[92.69,44.79]],"38":[[32.16,48.58]],"20":[[71.7,52.48]],"10":[[6.02,59.05],[80.15,95.83]],"29":[[12.08,57.72]],"37":[[76.89,69.14]],"22":[[87.5,67.28]],"34":[[19.13,85.74]],"28":[[86.25,91.03]]}},"24":{"t":"Assento","w":1100,"h":1521,"p":39,"i":[["1","Selim duplo completo","18D-F4730-10"],["2","Capa do selim","18D-F4731-10"],["3","Amortizador","4AN-F4741-10"],["4","Parafuso com arruela","90119-06137"],["5","Tampa traseira 1","18D-F471K-20-33"],["6","Tampa traseira 2","18D-F472K-20-33"],["7","Tampa traseira","18D-F4756-20-33"],["8","Parafuso","97702-50012"],["9","Parafuso","98512-06016"],["10","Arruela plana","90201-06804"],["11","Ilho de borracha","90480-01868"],["12","Apoio passageiro","18D-F4773-20"],["13","Tampão","18D-F4481-00"],["14","Parafuso flange","95812-08020"],["15","Suporte 3","18D-F474K-00"],["16","Suporte 4","18D-F474L-00"],["17","Marca yamaha","22D-F175C-10"]],"pos":{"4":[[5.33,18.02],[13.54,20.04],[46.03,43.74]],"3":[[8.93,41.72],[24.13,46.83],[59.83,23.76]],"10":[[15.89,66.13],[55.48,92.21],[53.52,67.36]],"1":[[20.27,10.58]],"6":[[24.39,61.32]],"8":[[26.66,84.25],[40.43,74.71],[46.33,97.32],[47.35,69.79],[63.69,86.0],[69.44,78.73]],"2":[[42.93,4.07]],"16":[[69.21,24.85]],"14":[[73.37,15.28],[83.02,13.48],[85.78,20.67],[95.61,18.78]],"5":[[73.52,71.54]],"7":[[74.92,57.93]],"15":[[81.62,28.51]],"13":[[57.22,42.1],[87.44,59.9]],"17":[[53.52,49.18]],"12":[[93.91,54.81]],"11":[[30.9,79.69]]}},"25":{"t":"Roda dianteira 1","w":1100,"h":1494,"p":41,"i":[["1","Aro da roda dianteira","18D-F5168-00-33"],["2","Espaçador","90560-15293"],["3","Rolamento","93306-252XL"],["4","Retentor de óleo","93102-20857"],["5","Pneu (2.75 - 18 m/c tl 42p (2.","94127-18854"],["6","Válvula aro da roda (tr413)","93900-00022"],["7","Engrenagem velocímetro conj.","4GA-25190-01"],["8","Espaçador conjunto","4GU-F511X-01"],["9","Espaçador","90387-158K1"],["10","Protetor de poeira","4GU-F5118-00"],["11","Eixo da roda","5VL-F5181-11"],["12","Porca auto-travante","95602-14200"]],"pos":{"12":[[19.42,2.78]],"6":[[29.9,70.99]],"8":[[30.88,2.0]],"10":[[32.81,8.41]],"4":[[39.4,11.24]],"3":[[45.1,13.74],[60.18,56.86]],"2":[[51.28,53.05]],"5":[[57.84,19.18]],"7":[[68.82,60.47]],"1":[[80.54,38.81]]}},"26":{"t":"Roda dianteira 2","w":1100,"h":1437,"p":42,"i":[["1","Cubo da roda dianteira","2H3-F5111-A0-35"],["2","Espaçador do rolamento","3T3-F5117-00"],["3","Retentor de óleo","93102-18803"],["4","Rolamento","93306-301XL"],["5","Prato da sapata de freio","5HH-F5121-01-35"],["6","Jogo de sapata de freio","18D-WF53E-00"],["7","Mola de tensão","90506-12001"],["8","Mola de tensão","90506-15001"],["9","Engrenagem motora","2H3-F5135-00"],["10","Bucha","502-F5136-00"],["11","Engrenagem do velocímetro","2H3-F5138-00"],["12","Retentor de óleo","93104-07W00"],["13","Arruela plana","90201-07802"],["14","Arruela plana","90201-20804"],["15","Embreagem do velocímetro","502-29514-00"],["16","Anel trava","93410-20800"],["17","Alavanca do eixo cames 1","5HH-F5155-01"],["18","Parafuso","90101-06W00"],["19","Porca","95302-06600"],["20","Eixo cames","5HH-F5351-01"],["21","Retentor de óleo","93105-47W03"],["22","Placa indicadora","5HH-F513A-00"],["23","Fixador de raios","5HH-F5195-01"],["24","Raio interno 1","5HH-F5396-00"],["25","Raio externo 2","5HH-F5397-00"],["26","Aro da roda (1.60-18)","94416-18W21"],["27","Pneu (2.75-18 m/c 42p)","94127-18853"],["28","Câmara de ar (2.75-18)","94227-18W55"],["29","Cinto do aro (2.50-18)","94325-18800"],["30","Eixo da roda","5VL-F5181-01"],["31","Protetor de poeira","5HH-F5118-00"],["32","Anel trava","502-29513-00"],["33","Anel de borracha","93210-14104"],["34","Porca autotravante","90185-10022"],["35","Arruela plana","90201-10W68"],["36","Espaçador","90387-121L9"],["37","Balanceador da roda (15g)","3HT-25398-00"]],"pos":{"23":[[5.27,57.0],[8.71,48.14]],"24":[[9.15,53.67]],"26":[[13.87,36.86]],"29":[[13.87,40.03]],"25":[[14.27,44.64]],"1":[[21.17,41.67]],"37":[[22.4,66.75]],"27":[[25.13,21.5]],"4":[[39.07,60.97],[81.05,15.36]],"16":[[42.92,62.5]],"14":[[46.22,63.97],[59.66,53.75]],"30":[[50.33,1.92]],"15":[[52.29,50.58]],"20":[[55.95,80.28]],"36":[[63.91,7.92]],"8":[[63.54,71.53]],"22":[[66.16,84.67]],"31":[[70.3,10.58]],"18":[[71.21,91.14]],"6":[[73.17,56.19]],"7":[[73.28,61.61]],"3":[[75.64,13.25]],"21":[[81.48,63.22]],"13":[[82.9,45.19]],"19":[[83.99,86.64]],"17":[[84.89,91.58]],"2":[[86.06,17.58]],"12":[[88.53,40.28]],"5":[[89.87,64.44]],"33":[[91.21,38.42]],"35":[[93.94,71.81]],"34":[[96.95,73.25]]}},"27":{"t":"Pinça de freio dianteira","w":1100,"h":1494,"p":44,"i":[["1","Disco de freio (dir.)","18D-F582U-00"],["2","Parafuso","90111-08805"],["3","Pinça do freio conj. (dir.)","18D-F580U-01"],["4","Jogo de pistões da pinça","5P0-F5802-00"],["5","Jogo de retentores da pinça","5YP-F5803-50"],["6","Kit de pastilhas de freio","5D9-F5805-01"],["7","Kit do parafuso sangrador","5YP-W0048-50"],["8","Fixador do suporte","52B-F5921-01"],["9","Capa da pinça de freio","5YP-F5937-00"],["10","Presilha da pastilha","5YP-F5939-00"],["11","Suporte da pastilha de freio","5P0-F5919-00"],["12","Protetor da pinça","5YP-F5917-00"],["13","Pino da pastilha de freio","5YP-F5924-00"],["14","Presilha","5YP-F5925-01"],["15","Parafuso flange","90105-10831"]],"pos":{"4":[[10.1,67.33],[57.0,59.67]],"3":[[10.55,94.38],[73.65,74.46]],"2":[[20.58,67.44]],"7":[[42.78,2.51],[87.46,7.55]],"12":[[52.84,14.1]],"1":[[56.03,91.82]],"5":[[64.45,58.68]],"14":[[71.11,30.08],[75.15,31.9]],"6":[[80.13,69.28]],"13":[[62.8,30.55]],"15":[[8.61,38.13]],"10":[[74.55,47.47]],"11":[[88.32,49.53]]}},"28":{"t":"Roda traseira 1","w":1100,"h":1513,"p":45,"i":[["1","Aro da roda traseira","18D-F5338-00-33"],["2","Espaçador","90560-15800"],["3","Rolamento","93306-252XL"],["4","Rolamento","93306-252XK"],["5","Retentor de óleo","93104-22018"],["6","Anel de borracha","93210-42W01"],["7","Amortizador","304-25364-01"],["8","Prato da sapata de freio","5HH-F5321-02-33"],["9","Jogo de sapata de freio","1ST-WF53A-00"],["10","Mola de tensão","90506-12001"],["11","Mola de tensão","90506-15001"],["12","Eixo cames","5HH-F5351-01"],["13","Alavanca do eixo cames","5HH-F5355-01"],["14","Parafuso","90101-06W00"],["15","Porca","95302-06600"],["16","Placa indicadora","5HH-F533A-00"],["17","Embreagem do cubo","23L-F5366-00"],["18","Anel trava","93420-42007"],["19","Rolamento","93306-054Y4"],["20","Retentor de óleo","93106-26005"],["21","Eixo da coroa","5VL-F5387-01"],["22","Coroa da roda traseira (45d)","18D-F5445-00"],["23","Parafuso","90109-08864"],["24","Arruela trava","23L-F5412-00"],["25","Porca","90179-08826"],["26","Pneu (90/90 - 18 m/c 57p me)","94109-18821"],["27","Válvula aro da roda (tr413)","93900-00022"],["28","Barra de tensão","3V9-F5371-01"],["29","Parafuso","90109-08215"],["30","Parafuso","90109-08804"],["31","Porca flange","95702-08500"],["32","Contrapino","91401-20012"],["33","Eixo da roda","5VL-F5381-01"],["34","Porca auto-travante","95602-14200"],["35","Espaçador do eixo da coroa","5VL-F5386-01"],["36","Espaçador da roda","5VL-F5377-01"],["37","Esticador da corrente 1","5HH-F5388-00"],["38","Porca","95312-08600"],["39","Parafuso","90101-08W09"],["40","Corrente (did 428mx-118l)","94568-F3118"]],"pos":{"8":[[6.35,30.4]],"25":[[14.78,71.74]],"1":[[16.52,28.23],[89.09,18.14]],"32":[[21.01,42.44],[12.5,58.07]],"17":[[21.71,74.66]],"31":[[22.21,47.5],[8.67,56.61]],"13":[[25.12,5.82]],"10":[[28.13,34.45]],"14":[[29.84,3.85]],"16":[[33.17,8.75]],"11":[[35.76,22.5]],"12":[[42.11,12.46]],"5":[[41.68,26.27]],"24":[[46.71,84.67],[54.95,72.1]],"3":[[46.44,28.21],[78.79,80.4]],"23":[[53.1,90.02]],"37":[[56.85,10.83],[75.23,82.14]],"27":[[60.18,55.23]],"36":[[61.88,12.96]],"20":[[66.83,78.57]],"38":[[70.67,7.68]],"2":[[76.47,42.13]],"4":[[81.97,44.43]],"7":[[82.04,53.82],[84.33,59.9],[95.55,45.92],[95.78,59.62]],"39":[[83.82,78.54]],"6":[[86.22,46.2]],"26":[[81.08,13.58]],"29":[[10.91,32.26]],"30":[[5.77,46.4]],"28":[[23.61,53.57]],"22":[[35.76,64.51]],"21":[[9.6,69.6]],"19":[[58.32,74.97]],"18":[[62.35,76.86]],"35":[[71.44,80.57]],"40":[[27.79,89.51]],"33":[[89.24,88.05]]}},"29":{"t":"Roda traseira 2","w":1100,"h":1435,"p":47,"i":[["1","Cubo da roda traseira","5HH-F5311-00-35"],["2","Espaçador","90560-15800"],["3","Rolamento","93306-252XL"],["4","Retentor de óleo","93104-22W05"],["5","Amortizador","5HH-F5364-00"],["6","Anel de borracha","93210-42W01"],["7","Rolamento","93306-252XK"],["8","Prato da sapata de freio","5HH-F5321-02-35"],["9","Jogo de sapata de freio","1ST-WF53A-00"],["10","Mola de tensão","90506-12001"],["11","Mola de tensão","90506-15001"],["12","Eixo cames","5HH-F5351-01"],["13","Alavanca do eixo cames","5HH-F5355-01"],["14","Parafuso","90101-06W00"],["15","Porca","95302-06600"],["16","Placa indicadora","5HH-F533A-00"],["17","Embreagem do cubo","23L-F5366-00"],["18","Anel trava","93420-42007"],["19","Rolamento","93306-054Y4"],["20","Retentor de óleo","93106-26005"],["21","Eixo da coroa","5VL-F5387-01"],["22","Coroa da roda traseira (45d)","18D-F5445-00"],["23","Parafuso","90109-08864"],["24","Arruela trava","23L-F5412-00"],["25","Porca","90179-08826"],["26","Fixador de raios","5HH-F5195-10"],["27","Raio interno 1","5HH-F5396-10"],["28","Raio externo 2","5HH-F5397-10"],["29","Pneu (90/90-18 m/c reinf 57p)","94109-18820"],["30","Câmara de ar (2.75-18)","94227-18W55"],["31","Cinto do aro (2.50-18)","94325-18800"],["32","Aro da roda (1.85-18)","94418-18804"],["33","Barra de tensão","3V9-F5371-01"],["34","Parafuso","90109-08215"],["35","Parafuso","90109-08804"],["36","Porca flange","95702-08500"],["37","Contrapino","91401-20012"],["38","Eixo da roda","5VL-F5381-01"],["39","Porca auto-travante","95602-14200"],["40","Espaçador do eixo da coroa","5VL-F5386-01"],["41","Espaçador da roda","5VL-F5377-01"],["42","Esticador da corrente 1","5HH-F5388-00"],["43","Porca","95312-08600"],["44","Parafuso","90101-08W09"],["45","Corrente (did 428mx-118l)","94568-F3118"],["46","Balanceador da roda (15g)","3HT-25398-00"]],"pos":{"39":[[9.02,10.63]],"42":[[10.07,21.14],[62.56,91.62]],"36":[[11.44,54.63],[21.29,42.26]],"37":[[14.77,56.02],[19.77,40.04]],"41":[[14.95,24.17]],"43":[[16.22,11.63],[76.61,86.1]],"44":[[20.09,9.93],[81.39,83.88]],"15":[[22.16,5.85]],"17":[[26.65,58.99]],"13":[[26.76,3.58]],"22":[[33.49,61.74]],"8":[[33.49,16.29]],"16":[[39.46,6.52]],"24":[[39.68,83.55],[47.36,70.48]],"10":[[43.59,37.93]],"12":[[47.21,9.3]],"32":[[48.62,50.58]],"23":[[48.81,89.15]],"26":[[51.99,40.59],[51.99,47.7]],"28":[[51.96,43.09]],"27":[[51.99,44.92]],"4":[[53.8,30.3]],"18":[[57.53,75.22]],"3":[[57.46,31.83]],"46":[[59.74,50.31]],"31":[[64.05,30.11]],"40":[[66.26,79.44]],"1":[[65.53,53.22]],"38":[[85.3,88.32]],"6":[[87.15,43.15]],"5":[[93.52,43.37]],"21":[[97.1,48.5]],"14":[[31.86,1.91]],"30":[[65.75,25.19]],"29":[[71.51,22.56]],"34":[[24.29,34.6]],"2":[[61.08,33.41]],"35":[[3.08,50.53]],"33":[[28.93,50.36]],"25":[[11.48,70.28]],"19":[[53.55,73.5]],"20":[[61.84,77.05]],"45":[[31.1,81.94]]}},"30":{"t":"Guidão e cabos","w":1100,"h":1530,"p":49,"i":[["1","Guidão","18D-F6111-10"],["2","Manopla direita conj.","18D-F6240-30"],["3","Manopla esquerda","18D-F6241-00"],["4","Cabo do acelerador 1","18D-F6311-00"],["5","Parafuso","91312-05010"],["6","Cabo do acelerador 2","18D-F6312-00"],["7","Cabo de embreagem","3D9-F6335-11"],["8","Capa da alavanca do guidão 1","498-26372-00"],["9","Cabo de freio 1","18D-26341-00"],["10","Capa da alavanca do guidão 1","498-26372-00"],["11","Mola de compressao","90501-10801"],["12","Espelho retrovisor conj. (esq)","5HH-F6280-00"],["13","Espelho retrovisor conj. (dir)","5HH-F6290-00"],["14","Parafuso","90123-08046"],["15","Porca","90179-08148"],["16","Pino","90249-12800"],["17","Porca","90179-06W21"],["18","Parafuso","90123-08046"],["19","Porca","90179-08148"]],"pos":{"4":[[5.33,54.55]],"5":[[11.66,49.64]],"2":[[13.8,22.55]],"6":[[17.98,44.71]],"15":[[24.19,44.21]],"16":[[27.61,89.77]],"1":[[47.81,33.6]],"7":[[53.87,34.9]],"8":[[55.79,41.1]],"18":[[61.92,55.54]],"12":[[72.93,29.52]],"3":[[92.94,46.28]],"13":[[42.22,15.6]],"14":[[27.22,47.16]],"10":[[33.28,54.0]],"19":[[66.14,57.3]],"11":[[31.79,87.18]],"17":[[23.43,92.2]]}},"31":{"t":"Cilindro mestre dianteiro","w":1100,"h":1723,"p":50,"i":[["1","Cilindro mestre dianteiro cj.","18D-F583T-00"],["2","Kit de reparo do cilindro","5RM-W0041-00"],["3","Diafragma do reservatório","5HH-F5854-00"],["4","Tampa do reservatório","3GM-F5852-00"],["5","Parafuso cabeca plana","98707-04012"],["6","Suporte do cilindro mestre","18D-F5867-00"],["7","Parafuso flange","5HH-F6332-00"],["8","Alavanca direita","5RM-H3922-00"],["9","Parafuso","90109-06577"],["10","Porca autotravante (m6)","95602-06100"],["11","Interruptor de freio diant.","18D-H3980-00"],["12","Parafuso","97602-04312"],["13","Placa do diafragma","5LW-F585B-00"],["14","Parafuso de uniao","90401-10816"],["15","Arruela plana","90201-10118"],["16","Mangueira de freio 1","18D-F5872-10"],["17","Suporte da mangueira de freio","5HH-F5887-00"],["18","Suporte da mangueira de freio","5HH-F5886-00"],["19","Suporte mangueira de freio 1","5HH-F5875-01"],["20","Suporte mangueira de freio 2","5HH-F5876-00"],["21","Parafuso flange","95022-06016"]],"pos":{"8":[[17.74,35.61]],"2":[[27.53,15.82]],"15":[[31.1,53.65],[69.12,88.51],[40.08,49.86],[56.92,92.74]],"9":[[41.07,22.4]],"7":[[44.72,26.81],[80.88,15.76],[82.86,28.73]],"10":[[46.43,37.64]],"3":[[51.29,18.8]],"5":[[51.68,3.81],[71.09,6.17]],"20":[[64.26,65.43]],"12":[[70.27,43.61]],"14":[[75.39,86.87],[22.38,55.76]],"6":[[75.69,31.47]],"19":[[94.97,76.45]],"1":[[94.97,20.72]],"4":[[51.55,8.03]],"13":[[49.05,14.17]],"11":[[70.92,38.32]],"18":[[96.48,53.21]],"17":[[93.21,60.53]],"16":[[34.45,63.46]],"21":[[58.51,63.24]]}},"32":{"t":"Cavalete. estribos. pedal","w":1100,"h":1630,"p":51,"i":[["1","Eixo do cavalete central","5HH-F7112-00"],["2","Anel trava","93430-12809"],["3","Pedal de freio","18D-F7211-10"],["4","Arruela plana","90201-15W67"],["5","Mola de torcao","90508-40801"],["6","Vareta de freio","5HH-F7231-01"],["7","Contrapino","91401-20012"],["8","Arruela","92902-06200"],["9","Mola de compressao","90501-10801"],["10","Pino","90249-12800"],["11","Porca","90179-06W21"],["12","Estribo dianteiro 1","18D-F7411-00-33"],["13","Limitador 3","18D-F743H-00-33"],["14","Parafuso com arruela","90119-06137"],["15","Junção da mangueira","5HH-H2109-10"],["16","Capa do estribo","5HH-F7413-10"],["17","Parafuso flange","95812-08020"],["18","Arruela plana","90201-08840"],["19","Cavalete lateral","5HH-F7311-20"],["20","Mola de tensão","90506-29800"],["21","Parafuso","90101-10818"],["22","Porca autotravante","90185-10012"],["23","Espaçador","90387-10003"],["24","Arruela plana","90201-10W77"],["25","Suporte do estribo 1","5HH-F7432-01"],["26","Suporte do estribo 2","18D-F7442-10"],["27","Parafuso flange","95812-08020"],["28","Estribo traseiro esq.","5VL-F7431-01"],["29","Capa do estribo traseiro esq.","5VL-F7433-00"],["30","Placa 1","5HH-F7445-01"],["31","Estribo traseiro dir.","5VL-F7441-01"],["32","Capa do estribo traseiro dir.","5VL-F7444-00"],["33","Placa 1","5HH-F7445-01"],["34","Pino","90249-06220"],["35","Arruela","92902-06200"],["36","Anel trava","99001-05600"]],"pos":{"3":[[12.75,51.18]],"32":[[13.77,12.05]],"12":[[25.06,90.6]],"33":[[28.43,6.85]],"5":[[38.83,63.15]],"18":[[41.02,78.08]],"34":[[44.88,23.67],[16.49,17.26]],"4":[[45.9,63.01]],"8":[[48.5,47.1],[76.6,34.52]],"7":[[50.2,50.85]],"17":[[53.9,79.84],[35.46,76.63]],"22":[[55.56,75.15]],"24":[[59.87,73.86],[71.57,73.4]],"23":[[64.62,70.99]],"2":[[75.55,44.9]],"30":[[76.89,13.97]],"21":[[77.86,71.67]],"29":[[83.14,15.84]],"1":[[82.29,50.36],[27.86,96.79]],"20":[[96.51,80.05]],"27":[[19.42,2.44],[60.8,9.01]],"31":[[5.52,8.66]],"36":[[38.59,21.4],[61.29,35.42]],"28":[[90.29,19.15]],"26":[[24.13,27.12]],"25":[[45.53,34.41]],"35":[[56.13,33.62]],"10":[[88.06,32.3]],"11":[[93.95,31.1]],"6":[[69.21,35.86]],"16":[[4.91,62.71],[58.0,97.26]],"14":[[5.61,74.38]],"13":[[4.31,86.27]],"19":[[95.04,96.66]]}},"33":{"t":"Gerador","w":1100,"h":1430,"p":53,"i":[["1","Rotor do magneto conj.","18D-H1450-30"],["2","Estator conj.","18D-H1410-10"],["3","Parafuso","9131M-06020"],["4","Parafuso","9131M-06014"]],"pos":{"1":[[15.05,65.11]],"3":[[31.36,67.76]],"2":[[47.78,75.03]],"4":[[64.51,31.57]]}},"34":{"t":"Motor de partida","w":1100,"h":1470,"p":54,"i":[["1","Motor de partida completo","5HH-H1800-01"],["2","Jogo de escovas","7CP-H1801-00"],["3","Chicote do motor compl.","5HH-H183G-01"],["4","Parafuso 2","4FP-H1828-01"],["5","Anel de borracha","93210-55669"],["6","Anel de borracha","4FP-H182L-00"],["7","Parafuso","98507-05008"],["8","Arruela trava","92907-05100"],["9","Parafuso flange","95022-06025"]],"pos":{"7":[[6.95,76.99],[60.36,67.27]],"8":[[12.28,74.65]],"3":[[22.83,82.56]],"2":[[53.82,58.28]],"5":[[55.33,18.09],[68.22,64.5]],"6":[[75.81,29.08]],"1":[[78.68,4.89]],"4":[[87.34,37.73]]}},"35":{"t":"Piscas","w":1100,"h":1517,"p":55,"i":[["1","Pisca dianteiro conj. 1","18D-H3310-00"],["2","Lente do pisca","18D-H3312-00"],["3","Parafuso de fixação da lente","18D-H3333-00"],["4","Lâmpada (12v/10w)","42K-H3311-00"],["5","Pisca dianteiro conj. 2","18D-H3320-00"],["6","Lente do pisca","18D-H3312-00"],["7","Parafuso de fixação da lente","18D-H3333-00"],["8","Lâmpada (12v/10w)","42K-H3311-00"],["9","Pisca traseiro conj. 1","18D-H3330-00"],["10","Lente do pisca","18D-H3312-00"],["11","Parafuso de fixação da lente","18D-H3333-00"],["12","Lâmpada (12v/10w)","42K-H3311-00"],["13","Pisca traseiro conj. 2","18D-H3340-00"],["14","Lente do pisca","18D-H3312-00"],["15","Parafuso de fixação da lente","18D-H3333-00"],["16","Lâmpada (12v/10w)","42K-H3311-00"],["17","Suporte do pisca 1","18D-H3318-00"]],"pos":{"6":[[6.0,49.78]],"5":[[17.04,69.96]],"8":[[21.83,56.23]],"14":[[27.0,3.64]],"17":[[44.04,63.86],[51.73,67.0],[46.64,21.24],[55.32,23.7]],"1":[[43.74,81.55]],"2":[[53.39,73.29]],"13":[[57.84,9.16]],"4":[[71.98,78.27]],"9":[[79.22,17.91]],"3":[[94.23,71.38]],"16":[[25.87,8.15]],"15":[[5.32,15.39]],"10":[[82.65,24.63]],"12":[[86.46,37.15]],"7":[[38.05,45.11]]}},"36":{"t":"Medidor 1","w":1100,"h":1461,"p":56,"i":[["1","Medidor conjunto","18D-H3500-20"],["2","Velocímetro conjunto","18D-H3501-20"],["3","Indicador nível de comb. conj.","18D-H5750-20"],["4","Caixa superior do medidor","18D-H353E-00"],["5","Caixa inferior do medidor","18D-H353F-20"],["6","Botão do conta giro","5HH-H3578-00"],["7","Chicote dos medidores","18D-H350L-20"],["8","Lâmpada (t10 12v-3w)","5HH-H3517-10"],["9","Lâmpada (t10 12v 1.7w)","18D-H3517-00"],["10","Braçadeira","5EL-8357E-00"],["11","Parafuso","90157-02031"],["12","Parafuso","97707-40014"],["13","Parafuso","97672-40310"],["14","Parafuso com arruela","90159-03102"],["15","Parafuso","97702-30014"],["16","Capa do medidor","18D-H3559-00"],["17","Suporte do medidor","18D-H3519-00"],["18","Amortizador","5HH-H3513-10"],["19","Arruela especial","5HH-H3566-00"],["20","Porca","95302-60600"],["21","Parafuso","97707-40014"],["22","Refletor","18D-H331D-20"],["23","Parafuso flange","95022-06016"],["24","Cabo do velocímetro conj.","18D-H3550-00"]],"pos":{"9":[[11.65,25.06]],"8":[[25.38,22.28],[28.81,23.75],[32.2,25.26],[35.63,26.73]],"7":[[31.79,40.18]],"18":[[32.92,55.53],[36.65,54.71],[47.74,59.25],[25.53,50.71]],"19":[[33.11,58.54],[43.93,63.42],[22.1,54.46],[29.26,59.59]],"20":[[39.59,68.19],[20.06,56.9]],"15":[[47.55,35.16],[52.0,40.81],[67.23,44.24]],"5":[[48.49,17.45]],"13":[[56.0,42.54]],"3":[[57.24,17.54]],"4":[[59.58,6.33]],"2":[[68.33,23.41]],"6":[[83.3,31.27]],"11":[[89.1,32.38]],"22":[[94.57,23.07]],"14":[[5.84,31.84]],"10":[[16.63,37.43]],"12":[[25.04,41.23]],"23":[[87.1,50.2],[94.34,53.15]],"16":[[8.41,61.35]],"24":[[82.96,66.46]],"21":[[4.26,82.6],[13.91,85.5],[22.02,89.7]]}},"37":{"t":"Medidor 2","w":1100,"h":1462,"p":57,"i":[["1","Medidor conjunto","18D-H3500-10"],["2","Velocímetro conjunto","18D-H3501-20"],["3","Caixa superior do medidor","18D-H353E-20"],["4","Caixa inferior do medidor","18D-H353F-10"],["5","Botão do conta giro","5HH-H3578-00"],["6","Chicote dos medidores","18D-H350L-10"],["7","Lâmpada (t10 12v-3w)","5HH-H3517-10"],["8","Lâmpada (t10 12v 1.7w)","18D-H3517-00"],["9","Braçadeira","1D7-8357E-20"],["10","Parafuso","90157-02031"],["11","Parafuso","97707-40014"],["12","Parafuso","97672-40310"],["13","Parafuso","97702-30014"],["14","Capa do medidor","18D-H3559-00"],["15","Suporte do medidor","18D-H3519-00"],["16","Amortizador","5HH-H3513-10"],["17","Arruela especial","5HH-H3566-00"],["18","Porca","95302-60600"],["19","Parafuso","97707-40014"],["20","Refletor","18D-H331D-20"],["21","Painel do medidor","18D-H3611-00"],["22","Parafuso","18D-H4526-00"],["23","Parafuso flange","95022-06016"],["24","Cabo do velocímetro conj.","18D-H3550-10"]],"pos":{"14":[[6.87,60.53]],"8":[[10.87,24.55],[34.0,31.87]],"19":[[13.92,85.81],[4.11,82.38],[22.0,89.76]],"17":[[22.34,54.28],[29.47,59.45],[33.09,57.97],[44.98,63.31]],"7":[[25.55,21.62],[28.64,23.84],[32.57,24.77],[35.47,26.99]],"6":[[31.81,40.21]],"16":[[33.13,55.42],[48.83,58.97],[25.66,50.34],[36.79,54.17]],"18":[[39.28,67.62],[19.47,56.78]],"1":[[45.89,8.46]],"4":[[48.34,17.05]],"13":[[52.19,40.12],[47.58,35.05],[67.28,44.21]],"3":[[59.77,6.24]],"2":[[68.3,23.41]],"5":[[83.47,30.68]],"10":[[89.06,32.38]],"22":[[59.96,11.1]],"21":[[54.38,14.44]],"20":[[95.43,22.93]],"11":[[26.0,41.52]],"12":[[55.92,42.76]],"23":[[88.75,49.29],[95.92,52.27]],"15":[[61.28,55.87]],"24":[[84.0,66.32]]}},"38":{"t":"Farol dianteiro","w":1100,"h":1525,"p":58,"i":[["1","Farol dianteiro completo","18D-H4310-20"],["2","Aro do farol","18D-H4315-20"],["3","Farol dianteiro compl.","18D-H410A-10"],["4","Tampa do soquete","18D-H4397-00"],["5","Placa fixadora lâmpada","18D-H4375-00"],["6","Lâmpada (12v-35/35w h4)","4AN-H4314-00"],["7","Mola do farol","18D-H4363-00"],["8","Carenagem do farol","18D-H4311-00"],["9","Amortizador","5HH-H4163-01"],["10","Espaçador corpo fixador","5HH-H4145-00"],["11","Amortizador do farol 2","5HH-H4164-01"],["12","Espaçador do farol","5HH-H4128-00"],["13","Parafuso","98512-05012"],["14","Parafuso flange","95022-08025"],["15","Arruela","92902-08200"],["16","Porca","95307-08800"]],"pos":{"2":[[9.08,64.88]],"9":[[14.59,16.13]],"10":[[20.98,18.82],[61.05,34.37]],"15":[[26.6,21.18],[55.39,32.04]],"3":[[29.72,56.36]],"1":[[30.18,46.28]],"16":[[32.02,23.43],[49.5,29.59]],"14":[[33.72,3.3],[96.54,21.29]],"13":[[37.22,9.69],[90.57,35.79]],"7":[[40.88,52.42]],"12":[[44.53,10.08],[82.56,31.59]],"6":[[52.62,57.44]],"5":[[59.89,51.0]],"4":[[68.55,47.39]],"8":[[77.29,4.08]]}},"39":{"t":"Lanterna traseira","w":1100,"h":1520,"p":59,"i":[["1","Lanterna traseira completa","18D-H4700-00"],["2","Lente da lanterna traseira","18D-H4721-00"],["3","Lâmpada (12v-21/5w)","5HH-H4714-00"],["4","Parafuso da lente","5HH-H4524-00"],["5","Gaxeta da lanterna traseira","18D-H4704-00"],["6","Ilho de borracha","90480-01868"],["7","Ilho de borracha","90480-13810"],["8","Porca mola","90183-05042"]],"pos":{"7":[[6.49,51.62],[73.7,88.79]],"5":[[27.56,17.72]],"1":[[27.48,6.46]],"6":[[48.43,92.06]],"2":[[51.34,7.54]],"4":[[72.84,5.09],[87.85,11.38]],"3":[[77.04,46.5]],"8":[[92.14,76.39]]}},"40":{"t":"Interrup. do guidão e manete 1","w":1100,"h":1533,"p":60,"i":[["1","Fixador da alavanca 2","23K-H2921-00"],["2","Alavanca direita","18D-H3922-00"],["3","Parafuso da alavanca","18D-H3945-00"],["4","Porca autotravante","90185-06W11"],["5","Parafuso","97022-06025"],["6","Arruela com mola","92902-06100"],["7","Interruptor de freio diant.","5HH-H3980-00"],["8","Interruptor do guidão 3","18D-H3963-00"],["9","Parafuso","9850M-05040"],["10","Parafuso","9850M-05030"],["11","Interruptor do guidão 1","18D-H3976-30"],["12","Parafuso","9850M-05030"],["13","Fixador da alavanca 1","4FP-H2911-00"],["14","Alavanca esquerda 1","3D9-H3912-10"],["15","Parafuso","90109-06850"],["16","Porca autotravante (m6)","95602-06100"],["17","Parafuso","97022-06025"],["18","Arruela de pressão","90204-06W01"],["19","Capa do suporte da alavanca 1","23L-H3956-00"],["20","Interruptor da embreagem cj.","5HH-H3980-20"],["21","Braçadeira","90464-13077"],["22","Capa inferior da manopla","18D-F6282-00"],["23","Capa superior da manopla","18D-F6281-00"],["24","Protetor 2","18D-F622L-00"],["25","Parafuso","9850M-05030"]],"pos":{"2":[[17.42,36.6]],"21":[[21.63,56.77],[40.04,63.4]],"3":[[21.36,28.26]],"1":[[27.27,38.34]],"4":[[32.05,39.89]],"5":[[42.65,22.2]],"6":[[44.28,25.95]],"7":[[47.92,31.82]],"19":[[53.07,38.18]],"13":[[62.31,48.89]],"23":[[64.43,8.32]],"20":[[77.31,70.82]],"9":[[79.85,57.93]],"18":[[81.52,36.39]],"8":[[89.73,57.74]],"22":[[64.28,16.11]],"11":[[4.58,20.62]],"12":[[12.39,20.9],[12.5,23.83]],"25":[[67.54,20.41],[93.11,24.05]],"15":[[63.98,32.45]],"17":[[80.3,32.47]],"16":[[70.76,53.94]],"10":[[82.12,55.24]],"14":[[64.62,61.66]]}},"41":{"t":"Sistema elétrico 1","w":1100,"h":1526,"p":61,"i":[["1","Bateria (12v 5ah) htz6","18D-H2100-00"],["2","Cinta da bateria","4VW-H2131-00"],["3","Fio positivo da bateria","5HH-H2115-00"],["4","Fio negativo da bateria","5HH-H2116-00"],["5","Retificador & regulador conj.","54B-H1960-00"],["6","Porca flange","95702-06500"],["7","Relé conjunto (5bp-00)","5BP-81950-00"],["8","Relé de partida (rc19-45)","1D0-81940-02"],["9","Fusível (15a-bl)","36Y-82151-00"],["10","Fusível","18D-H2151-00"],["11","Parafuso flange","90105-06W00"],["12","Jogo de chaves completo","18D-H2021-00"],["13","Interruptor principal. conj.","5LX-H2508-10"],["14","Parafuso","91312-06016"],["15","Arruela plana","92902-06600"],["16","Interruptor de parada conj.","3S9-H2530-01"],["17","Chicote principal completo","18D-H2590-90"],["18","Braçadeira do cabo","437-83936-11"],["19","Unidade sensor de comb. conj.","18D-H5752-01"],["20","Gaxeta do sensor","5HH-H5753-11"],["21","Retentor do sensor","2B8-H5757-00"],["22","Parafuso com arruela","90119-05022"],["23","Chicote de fios","5HH-H2509-01"],["24","Braçadeira","90465-13W06"]],"pos":{"4":[[14.59,64.84]],"3":[[23.2,65.0]],"14":[[24.64,30.55]],"12":[[37.95,12.21]],"2":[[37.79,86.2]],"13":[[65.01,75.96],[3.87,12.4]],"6":[[85.48,31.2]],"8":[[90.3,58.83],[95.38,89.97]],"11":[[94.2,71.34]],"7":[[94.16,48.8]],"5":[[95.45,31.2]],"20":[[83.09,3.99]],"19":[[83.02,13.06]],"21":[[60.31,20.46]],"23":[[92.61,23.55]],"15":[[24.64,27.35]],"17":[[34.99,36.91]],"16":[[46.25,70.87]],"10":[[94.47,76.26]],"24":[[70.43,77.73]]}},"42":{"t":"Sistema elétrico 2","w":1100,"h":1420,"p":62,"i":[["1","Bobina de ignição conj.","18D-H2310-00"],["2","Parafuso","97007-06016"],["3","Cachimbo da vela conj.","5HH-H2370-01"],["4","Interruptor neutro conj.","5HH-H2540-02"],["5","Gaxeta","90430-09809"],["6","Unidade de ignição conj. (cdi)","18D-H5540-20"],["7","Cinta do c.d.i","18D-H5546-10"],["8","Relé do pisca conj.","18D-H3350-00"],["9","Buzina","18D-H3371-20"],["10","Parafuso flange","95802-06012"],["11","Refletor traseiro conj.","4FP-H5130-21"],["12","Porca flange","95702-05500"],["13","Arruela plana","90201-05802"]],"pos":{"2":[[2.34,63.49]],"10":[[6.26,17.12]],"3":[[8.5,76.84]],"6":[[40.52,5.58]],"7":[[56.99,1.9]],"5":[[58.81,77.57]],"4":[[66.47,81.18]],"12":[[79.83,21.21]],"13":[[85.17,19.2]],"8":[[90.63,72.59]]}}},"m":{"024-011":{"w":721,"h":626},"025-014":{"w":900,"h":558},"026-015":{"w":900,"h":599},"027-016":{"w":900,"h":541},"027-017":{"w":900,"h":740},"028-018":{"w":899,"h":675},"029-019":{"w":900,"h":705},"030-021":{"w":900,"h":568},"030-022":{"w":378,"h":287},"030-023":{"w":567,"h":349},"031-024":{"w":280,"h":236},"032-025":{"w":900,"h":509},"034-026":{"w":615,"h":615},"034-027":{"w":167,"h":167},"034-028":{"w":474,"h":471},"035-029":{"w":864,"h":590},"035-030":{"w":900,"h":609},"036-031":{"w":439,"h":275},"037-033":{"w":900,"h":562},"037-034":{"w":559,"h":458},"046-036":{"w":900,"h":565},"050-037":{"w":587,"h":442},"058-038":{"w":900,"h":623},"058-039":{"w":900,"h":624},"058-040":{"w":900,"h":573},"059-042":{"w":741,"h":562},"059-043":{"w":900,"h":637},"060-044":{"w":819,"h":672},"061-045":{"w":900,"h":533},"061-046":{"w":900,"h":470},"062-047":{"w":893,"h":559},"063-048":{"w":592,"h":445},"064-049":{"w":900,"h":663},"064-050":{"w":653,"h":413},"065-052":{"w":378,"h":282},"066-053":{"w":378,"h":287},"066-054":{"w":900,"h":607},"073-057":{"w":900,"h":551},"074-058":{"w":500,"h":455},"074-059":{"w":687,"h":454},"075-060":{"w":900,"h":583},"075-061":{"w":613,"h":458},"076-062":{"w":900,"h":593},"077-063":{"w":378,"h":287},"077-064":{"w":900,"h":560},"078-065":{"w":900,"h":581},"079-066":{"w":696,"h":417},"080-067":{"w":563,"h":388},"081-068":{"w":614,"h":313},"084-071":{"w":900,"h":578},"084-072":{"w":900,"h":558},"085-073":{"w":900,"h":536},"086-074":{"w":900,"h":819},"087-075":{"w":651,"h":487},"088-076":{"w":579,"h":433},"089-077":{"w":466,"h":445},"090-078":{"w":712,"h":739},"090-080":{"w":696,"h":433},"091-081":{"w":409,"h":417},"093-082":{"w":468,"h":459},"095-087":{"w":563,"h":416},"108-092":{"w":900,"h":682},"108-093":{"w":595,"h":445}}}</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const cls=c=>c?` class="${c}"`:'';
+const P=(d,c)=>`<path d="${d}"${cls(c)}/>`;
+const O=(d,c)=>P(d,'o'+(c?' '+c:''));
+const C=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}"${cls(c)}/>`;
+const E=(x,y,rx,ry,c,t)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"${cls(c)}${t?` transform="${t}"`:''}/>`;
+const R=(x,y,w,h,rx,c,t)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx||0}"${cls(c)}${t?` transform="${t}"`:''}/>`;
+const G=(pts,c)=>`<polygon points="${pts}"${cls(c)}/>`;
+const T=(d,a,b)=>`<path d="${d}" class="to" style="stroke-width:${a}px"/><path d="${d}" class="ti" style="stroke-width:${b}px"/>`;
+const H=d=>`<path d="${d}" class="hit"/>`;
+const pol=(cx,cy,r,a)=>[cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)].map(v=>v.toFixed(1));
+const hex=(x,y,r)=>G([0,60,120,180,240,300].map(a=>pol(x,y,r,a).join(',')).join(' '));
+const ring=(x,y,rad,n,r,off)=>Array.from({length:n},(_,i)=>{const p=pol(x,y,rad,i*360/n+(off||0));return C(p[0],p[1],r)}).join('');
+
+function wheel(cx,cy,rt){
+ let s=C(cx,cy,rt)+C(cx,cy,rt-25,'o')+C(cx,cy,114,'o')+C(cx,cy,107,'o')+C(cx,cy,26,'o')+C(cx,cy,6,'o');
+ for(let a=0;a<360;a+=12){const p=pol(cx,cy,rt-6,a),q=pol(cx,cy,rt,a);s+=O(`M${p}L${q}`,'thin')}
+ let cast='';
+ for(let i=0;i<5;i++){const a=i*72-90;
+  cast+=O(`M${pol(cx,cy,26,a-9)}L${pol(cx,cy,107,a-5)}M${pol(cx,cy,26,a+9)}L${pol(cx,cy,107,a+5)}`)}
+ let wire='';
+ for(let i=0;i<36;i++){const a=i*10;wire+=O(`M${pol(cx,cy,22,a)}L${pol(cx,cy,107,a+(i%2?28:-28))}`,'thin')}
+ s+=`<g class="vED">${cast}</g><g class="vEK">${wire}</g>`;
+ s+=O(`M${cx-rt-16},${cy}H${cx+rt+16}M${cx},${cy-rt-16}V${cy+rt+16}`,'cl');
+ return s;
+}
+function fins(){
+ let s='';const n=[.9747,-.2234],B=[622,498],v=[-22,-96];
+ const L=(t,h)=>{const x=B[0]+v[0]*t,y=B[1]+v[1]*t;return O(`M${(x-h*n[0]).toFixed(1)},${(y-h*n[1]).toFixed(1)}L${(x+h*n[0]).toFixed(1)},${(y+h*n[1]).toFixed(1)}`)};
+ for(let k=1;k<=5;k++)s+=L(k/6*.58,40);
+ for(let k=1;k<=2;k++)s+=L(.58+k*.14,39);
+ return s;
+}
+
+const LY={quadro:'Quadro e carenagem',direcao:'Direção e suspensão',rodas:'Rodas e freios',motor:'Motor e transmissão',alimentacao:'Combustível e escape',cabos:'Cabos de comando',eletrico:'Sistema elétrico'};
+const ZL={rodas:0,quadro:1,direcao:2,motor:3,alimentacao:4,eletrico:5,cabos:6};
+const SD={E:'lado esquerdo',D:'lado direito',C:'centro / ambos os lados'};
+const VR={vED:'só ED (disco)',vE:'só E e ED (partida elétrica)',vEK:'só K, K1 e E (tambor)',vK:'só K e K1 (pedal de partida)'};
+const clutchA='M553,186 C515,196 472,232 468,270 S486,316 510,348',clutchB='M510,348 C526,372 540,394 556,408 C604,420 650,438 690,456 L712,474';
+const acel1='M584,182 C545,200 494,240 486,282 S510,346 560,356 C612,366 650,384 674,406';
+const acel2='M587,186 C548,204 497,244 490,286 S514,350 562,360 C614,370 652,388 676,410';
+const harness='M468,262 C492,258 512,248 530,246 C600,262 670,292 712,322 C760,336 820,340 880,330 C960,318 1050,296 1134,268';
+const zig='M0,7 '+Array.from({length:9},(_,i)=>`L${i%2?10:-10},${12+i*9}`).join(' ')+' L0,92';
+
+const parts=[
+// quadro
+{id:'quadro',nm:'Quadro',ly:'quadro',sd:'C',at:[640,282],onde:'Estrutura central: sai da coluna de direção, passa sob o tanque e desce até o eixo da balança. Um tubo dianteiro desce até a fixação da frente do motor.',faz:'Quadro tipo diamante: o motor é preso a ele e trabalha como parte da estrutura.',spec:'Fixação do motor: M8 3,8 kgf·m · M10 5,5 kgf·m',
+ svg:()=>T('M528,244 C600,262 670,290 712,318 C740,338 752,380 754,430 L757,528',13,8)+T('M494,322 C510,372 540,430 572,474',11,7)+T('M712,320 L950,300 L1110,258',9,5)+T('M760,470 C820,440 880,402 912,377 L962,298',9,5)+P('M738,440 L772,436 L780,540 L752,556 L734,520 Z','soft')+C(757,528,7)+G('560,462 588,456 594,488 566,494')+C(577,476,4)},
+{id:'tanque',nm:'Tanque de combustível',ly:'quadro',sd:'C',at:[660,234],onde:'Sobre o quadro, entre a coluna de direção e o assento.',faz:'Guarda a gasolina e alimenta o carburador por gravidade, pela torneira.',spec:'13 L · reserva 2,4 L · gasolina aditivada',
+ svg:()=>P('M532,268 C548,250 582,236 622,232 L692,236 C732,244 760,268 778,302 L770,312 C730,318 650,318 604,316 C568,312 542,296 532,268 Z','soft')+E(632,234,16,4)},
+{id:'molduras',nm:'Molduras laterais do tanque',ly:'quadro',sd:'C',at:[560,380],onde:'Nas laterais do tanque, descendo sobre a frente do motor.',faz:'Acabamento. Escondem a bobina, o chicote e os cabos que passam sob o tanque.',
+ svg:()=>P('M530,274 C556,300 580,314 612,318 L712,322 L734,346 C690,372 640,392 590,396 C552,396 516,378 500,352 C492,330 506,296 530,274 Z')+O('M520,322 C560,342 620,352 690,346','thin')},
+{id:'assento',nm:'Assento (selim duplo)',ly:'quadro',sd:'C',at:[905,302],onde:'Do tanque até a rabeta, subindo na parte do garupa.',faz:'Embaixo dele ficam CDI, regulador, relés e a caixa do filtro de ar.',spec:'Altura do assento: 780 mm',
+ svg:()=>P('M738,302 C770,300 840,306 905,302 C925,300 930,290 946,284 C990,270 1040,258 1100,250 L1108,258 C1080,280 1040,296 1000,310 C960,322 900,338 840,342 L760,340 C744,330 738,316 738,302 Z','soft')+O('M760,312 C820,316 880,314 930,300 C980,284 1040,270 1090,260','thin')},
+{id:'tampa_lat',nm:'Tampas laterais (painéis A e B)',ly:'quadro',sd:'C',at:[812,392],onde:'Abaixo do assento, uma de cada lado. A esquerda (painel A) sai tirando um parafuso; a direita (painel B) tem trava com a chave de ignição.',faz:'Atrás do painel A ficam a bateria, o fusível e o kit de ferramentas; atrás do painel B, a caixa do filtro de ar.',
+ svg:()=>P('M724,346 L888,362 C850,382 800,412 760,440 L724,452 C716,420 716,380 724,346 Z')+C(734,356,2.5)+C(870,364,2.5)},
+{id:'ferramentas',nm:'Kit de ferramentas',ly:'quadro',sd:'E',at:[748,372],onde:'Atrás da tampa lateral esquerda (painel A).',faz:'Ferramentas do proprietário para os ajustes básicos do manual.',
+ svg:()=>R(728,366,40,12,3,'dash')},
+{id:'rabeta',nm:'Rabeta',ly:'quadro',sd:'C',at:[1060,300],onde:'Traseira, sob a ponta do assento.',faz:'Carenagem traseira; sustenta a lanterna.',
+ svg:()=>P('M1000,314 C1050,298 1100,272 1150,248 L1158,256 C1150,272 1138,284 1110,298 C1080,312 1040,324 1000,334 Z','soft')},
+{id:'alca',nm:'Alça do garupa',ly:'quadro',sd:'C',at:[1060,262],onde:'Contorna a parte traseira do assento.',faz:'Apoio para o garupa e ponto para amarrar carga.',
+ svg:()=>T('M1008,306 C1040,284 1068,252 1092,238 C1102,233 1110,240 1104,252',7,3)},
+{id:'carenagem_farol',nm:'Carenagem do farol',ly:'quadro',sd:'C',at:[462,282],onde:'Corpo do farol, preso ao suporte nos tubos do garfo.',faz:'Envolve o farol; nas laterais do suporte ficam os piscas.',pn:'18D-H4311-00',
+ svg:()=>P('M398,208 C432,204 462,220 468,246 C472,270 458,294 430,302 L400,304 C392,288 390,226 398,208 Z','soft')+O('M466,244 L486,246 M462,286 L478,292')},
+{id:'paralama_d',nm:'Para-lama dianteiro',ly:'quadro',sd:'C',at:[369,393],onde:'Sobre o pneu dianteiro, preso ao garfo.',faz:'Protege contra respingos.',spec:'Parafusos M6: 0,7 kgf·m',
+ svg:()=>P('M224,438 A164,164 0 0,1 482,472 L475.1,476 A156,156 0 0,0 229.7,443.7 Z','soft')+O('M452,446 L392,466')},
+{id:'paralama_t',nm:'Para-lama traseiro e suporte da placa',ly:'quadro',sd:'C',at:[1140,425],onde:'Embaixo da rabeta, atrás do pneu traseiro.',faz:'Protege contra respingos e segura a placa.',
+ svg:()=>O('M955.8,379.6 A168,168 0 0,1 1113.7,437')+P('M1086,338 L1146,418 L1160,420 L1100,334 Z')},
+{id:'pedaleira',nm:'Pedaleiras do piloto',ly:'quadro',sd:'C',at:[758,586],onde:'Numa barra única presa embaixo do motor.',faz:'Apoio dos pés; a da direita fica junto ao pedal do freio, a da esquerda junto ao câmbio.',
+ svg:()=>R(744,580,30,11,5,'soft')+O('M758,591 L748,606')},
+{id:'pedaleira_g',nm:'Pedaleiras do garupa',ly:'quadro',sd:'C',at:[879,517],onde:'Em suportes presos ao quadro, atrás das pedaleiras do piloto (posição aproximada).',faz:'Apoio dos pés do garupa.',
+ svg:()=>R(866,512,26,10,5,'soft')+O('M812,474 L874,516')},
+{id:'cav_lat',nm:'Cavalete lateral',ly:'quadro',sd:'E',at:[800,600],onde:'Lado esquerdo, preso à barra das pedaleiras.',faz:'Apoio lateral; uma mola o mantém recolhido.',
+ svg:()=>T('M748,606 L832,594',8,4)+R(826,586,14,9,2)},
+{id:'cav_cen',nm:'Cavalete central',ly:'quadro',sd:'C',at:[822,612],onde:'Embaixo da moto, atrás do motor.',faz:'Deixa a roda traseira no ar: útil para regular a corrente e trocar o óleo.',
+ svg:()=>O('M786,566 L822,612 L860,606')+C(786,566,4)},
+// direcao
+{id:'coluna',nm:'Coluna de direção',ly:'direcao',sd:'C',at:[507,272],onde:'Tubo na frente do quadro onde o garfo gira.',faz:'Rolamentos de esferas soltas com pistas. Folga ou aspereza aqui deixa a direção pesada ou "marcando".',spec:'Graxa à base de lítio a cada 12.000 km · porca castelo 2,2 kgf·m',
+ svg:()=>G('470.5,316.2 493.8,327.8 543.3,227.8 519.9,216.2','soft')+C(488,320,3.5)+C(526,224,3.5)+O('M295,700 L548,190','cl')},
+{id:'mesa_sup',nm:'Mesa superior',ly:'direcao',sd:'C',at:[522,214],onde:'Topo do garfo, logo abaixo do guidão.',faz:'Une os dois tubos do garfo e o eixo de direção; segura o guidão e a chave de ignição.',spec:'× eixo de direção 11 kgf·m · × tubos 2,3 kgf·m · × guidão 2,3 kgf·m',
+ svg:()=>G('498,207 546,207 548,221 496,221')+C(508,214,2.5)+C(537,214,2.5)},
+{id:'mesa_inf',nm:'Mesa inferior',ly:'direcao',sd:'C',at:[470,319],onde:'Base da coluna de direção.',faz:'Prende os tubos do garfo embaixo. A guia de cabo é parafusada nela.',spec:'× tubo interno 2,8 kgf·m',
+ svg:()=>G('444,311 494,311 496,327 442,327')+C(456,319,2.5)},
+{id:'guidao',nm:'Guidão e retrovisores',ly:'direcao',sd:'C',at:[540,198],onde:'Preso na mesa superior.',faz:'Gira junto com o garfo. Tudo que sai dele (cabos, chicote, mangueira) precisa de folga para virar até o batente sem esticar.',spec:'Fixação na mesa superior: 2,3 kgf·m',
+ svg:()=>T('M524,210 C534,198 546,190 560,186',8,4)+R(561,177,50,15,6,'soft','rotate(-8 586 184)')+O('M556,182 C560,150 566,120 574,96')+E(580,72,17,25,'','rotate(8 580 72)')},
+{id:'garfo',nm:'Garfo dianteiro',ly:'direcao',sd:'C',at:[382,470],onde:'Liga a roda dianteira à direção.',faz:'Suspensão telescópica com mola e óleo. Vazamento no retentor aparece como óleo no tubo cromado.',spec:'Curso de 120 mm',
+ svg:()=>G('319.7,570.1 339.5,579.9 411.3,434.9 391.5,425.1','soft')+G('394.7,426.7 408.1,433.3 518,211.3 504.6,204.7')+C(340,554,9)+C(511,208,4)},
+{id:'balanca',nm:'Balança traseira',ly:'direcao',sd:'C',at:[870,537],onde:'Do eixo atrás do motor até a roda traseira.',faz:'Articula a roda traseira; nas pontas ficam os esticadores da corrente.',spec:'Lubrificar o eixo a cada 12.000 km',
+ svg:()=>T('M757,528 L985,545',16,11)+R(990,539,16,12,2)},
+{id:'amort',nm:'Amortecedores traseiros',ly:'direcao',sd:'C',at:[935,428],onde:'Um de cada lado, entre a balança e o quadro traseiro, inclinados para a frente.',faz:'Mola helicoidal com amortecedor hidráulico.',spec:'Curso da roda: 105 mm',
+ svg:()=>`<g transform="translate(912 377) rotate(-24.4)">${C(0,0,6)+C(0,140,6)+G('-6,92 6,92 7,134 -7,134','soft')+O(zig)}</g>`+O('M970,505 L972,543')},
+// rodas
+{id:'roda_d',nm:'Roda e pneu dianteiros',ly:'rodas',sd:'C',at:[264,630],onde:'Frente. ED: roda de liga leve; K, K1 e E: roda raiada.',faz:'Pneu 2,75-18. A versão ED usa pneu sem câmara.',spec:'25 psi a frio · sulco mínimo 0,8 mm',
+ svg:()=>wheel(340,554,146)},
+{id:'roda_t',nm:'Roda e pneu traseiros',ly:'rodas',sd:'C',at:[1063,623],onde:'Traseira.',faz:'Pneu 90/90-18 reforçado.',spec:'29 psi até 90 kg de carga · 33 psi acima · porca do eixo 9,1 kgf·m',
+ svg:()=>wheel(985,545,155)},
+{id:'disco',nm:'Freio a disco dianteiro',ly:'rodas',sd:'D',ver:'vED',at:[392,508],onde:'Lado direito da roda dianteira; a pinça fica atrás do garfo.',faz:'Freio hidráulico de pinça.',spec:'Disco 245 × 4 mm (mín. 3,5) · pastilha mín. 0,8 mm · fluido DOT 4, troca a cada 2 anos',pn:'Disco 18D-F582U-00 · pastilhas 5D9-F5805-01',
+ svg:()=>C(340,554,62)+C(340,554,40)+ring(340,554,51,6,4,30)+R(380,488,24,40,6,'','rotate(26 392 508)')},
+{id:'tambor_d',nm:'Freio a tambor dianteiro',ly:'rodas',sd:'D',ver:'vEK',at:[392,492],onde:'Lado direito do cubo dianteiro.',faz:'Sapatas acionadas pelo cabo do freio através do braço do tambor.',spec:'Tambor 130 mm (máx. 131) · lona mín. 2 mm',pn:'Sapatas 18D-WF53E-00',
+ svg:()=>C(340,554,58)+C(340,554,48)+O('M372,532 L392,492')+C(392,492,3)},
+{id:'freio_t',nm:'Freio a tambor traseiro',ly:'rodas',sd:'D',at:[1037,575],onde:'Lado direito da roda traseira.',faz:'Acionado pela vareta que vem do pedal.',spec:'Tambor 130 mm (máx. 131) · lona mín. 2 mm',pn:'Sapatas 1ST-WF53A-00',
+ svg:()=>C(985,545,60)+C(985,545,50)+O('M1000,560 L1020,584')},
+{id:'pedal_freio',nm:'Pedal e vareta do freio traseiro',ly:'rodas',sd:'D',at:[720,598],onde:'Lado direito, à frente da pedaleira; a vareta corre até o braço do tambor traseiro.',faz:'A folga do pedal se regula na porca da ponta traseira da vareta.',pn:'Pedal 18D-F7211-10',
+ svg:()=>O('M760,592 L706,600')+R(692,595,16,10,3)+O('M760,596 L1020,584')+C(760,592,4)},
+{id:'manete_freio',nm:'Manete do freio dianteiro',ly:'rodas',sd:'D',at:[530,158],onde:'Lado direito do guidão.',faz:'ED: aciona o cilindro mestre, com reservatório de fluido. K, K1 e E: puxa o cabo do freio.',spec:'Folga na ponta: 10–15 mm pelo manual do proprietário (o suplemento de serviço traz 20–30 mm)',pn:'Interruptor do freio dianteiro: ED 18D-H3980-00 · K, K1 e E 5HH-H3980-00',
+ svg:()=>O('M560,190 C548,194 532,198 516,204')+`<g class="vED">${R(518,152,24,14,2)+R(522,144,14,9,2)}</g><g class="vEK">${R(556,180,12,12,2)}</g>`},
+// motor
+{id:'carcaca',nm:'Carcaça do motor e câmbio',ly:'motor',sd:'C',at:[668,606],onde:'Bloco inferior do motor.',faz:'Virabrequim e câmbio de 5 marchas no mesmo cárter, banhados pelo óleo do motor, que também lubrifica a embreagem.',spec:'Óleo 20W-50 API SL JASO MA · 1,0 L na troca · 1,2 L total',
+ svg:()=>P('M592,486 C600,472 650,468 700,472 C728,474 744,492 744,520 C744,568 736,596 712,604 L622,606 C590,602 572,580 572,548 C572,520 578,500 592,486 Z','soft')},
+{id:'cilindro',nm:'Cilindro e cabeçote',ly:'motor',sd:'C',at:[615,470],onde:'Parte de cima do motor, levemente inclinada para a frente.',faz:'Monocilíndrico 4 tempos, comando no cabeçote (SOHC), arrefecido a ar pelas aletas.',spec:'123,7 cm³ · folga de válvula a frio: admissão 0,08–0,12 mm, escape 0,10–0,14 mm · cabeçote M8 2,2 kgf·m',
+ svg:()=>G('657.1,490 586.9,506 574.1,450.3 644.3,434.3','soft')+G('646.2,433.8 572.2,450.8 563,410.5 637,393.5')+O('M563,410.5 Q594.6,378.6 637,393.5')+fins()},
+{id:'tampa_e',nm:'Tampa esquerda (magneto)',ly:'motor',sd:'E',at:[585,514],onde:'Lado esquerdo do motor, na frente, no eixo do virabrequim.',faz:'Cobre o volante do magneto e o estator.',
+ svg:()=>C(616,545,44,'soft')+C(616,545,30,'o')+C(616,545,7)+ring(616,545,38,6,2)},
+{id:'emb_conj',nm:'Embreagem (discos e molas)',ly:'motor',sd:'D',at:[717,564],onde:'Lado direito do motor, sob a tampa redonda da direita.',faz:'Multidisco banhada a óleo: 5 discos de fricção, 4 separadores e 4 molas. Óleo errado ou discos gastos fazem patinar.',pn:'Kit de embreagem 5RM-WE631-00 · disco de fricção 5HH-E6321-00',
+ svg:()=>C(690,537,38)+C(690,537,24)+ring(690,537,15,4,2.5,45)},
+{id:'alav_imp',nm:'Alavanca impulsora da embreagem',ly:'motor',sd:'C',at:[716,478],onde:'Em cima da carcaça, atrás do cilindro, onde o cabo termina (posição aproximada).',faz:'O cabo gira esta alavanca, que empurra uma haste por dentro do eixo do câmbio até o platô da embreagem.',pn:'Alavanca impulsora 5VL-E6381-02',
+ svg:()=>C(716,478,5)+T('M716,478 L708,464',5,2)+O('M723,472 A8,8 0 0,1 724,485')},
+{id:'pinhao',nm:'Pinhão e tampa do pinhão',ly:'motor',sd:'E',at:[750,560],onde:'Lado esquerdo, atrás do motor, logo à frente do eixo da balança.',faz:'O pinhão (14 dentes) puxa a corrente; a tampa protege.',
+ svg:()=>G('706,506 750,500 764,536 746,570 708,566','soft')+C(730,536,14,'dash')+C(712,512,2.5)+C(746,506,2.5)+C(712,560,2.5)},
+{id:'corrente',nm:'Corrente de transmissão',ly:'motor',sd:'E',at:[860,512],onde:'Lado esquerdo, do pinhão à coroa, com protetor por cima.',faz:'Transmite a força para a roda traseira.',spec:'Corrente 428, 118 elos · folga 20–30 mm · lubrificar a cada 500 km e depois de chuva',
+ svg:()=>O('M728.7,522.1 L980.8,499.2')+O('M727.8,549.8 L977.6,590.4')+H('M728.7,522.1 L980.8,499.2')+H('M727.8,549.8 L977.6,590.4')+G('780,512 950,497 952,505 782,520')},
+{id:'coroa',nm:'Coroa',ly:'motor',sd:'E',at:[942,561],onde:'Lado esquerdo do cubo traseiro.',faz:'45 dentes · relação final 45/14.',pn:'Kit relação: ED e E 18D-W001A-10 · K e K1 18D-W001A-20',
+ svg:()=>C(985,545,46)+C(985,545,50,'dash thin')+C(985,545,30,'o')+ring(985,545,22,5,3)},
+{id:'cambio',nm:'Pedal de câmbio',ly:'motor',sd:'E',at:[690,590],onde:'Lado esquerdo, à frente da pedaleira.',faz:'5 marchas, acionadas com o pé esquerdo.',pn:'18D-E8110-00',
+ svg:()=>T('M718,570 L690,590',5,2)+C(686,593,6)+C(718,570,5)},
+{id:'oleo_enc',nm:'Tampa de abastecimento e vareta de óleo',ly:'motor',sd:'D',at:[616,548],onde:'Lado direito do motor, na tampa redonda menor, à frente e abaixo da tampa da embreagem.',faz:'Por aqui entra o óleo; a vareta presa à tampa mostra o nível. Confira com a moto em pé, no plano, depois de o óleo assentar.',pn:'Tampão do nível de óleo 5HH-E5362-00',
+ svg:()=>C(616,548,10)+O('M609,548 H623 M616,541 V555')},
+{id:'dreno',nm:'Bujão de dreno e tela de óleo',ly:'motor',sd:'C',at:[660,606],onde:'Bujão embaixo da carcaça; a tela fica dentro do motor, junto à bomba de óleo.',faz:'Por aqui sai o óleo na troca. O filtro de óleo deste motor é uma tela de arame.',pn:'Bujão 90340-12097 · tela 5HH-E3411-01',
+ svg:()=>hex(660,606,6)},
+{id:'pedal_part',nm:'Pedal de partida',ly:'motor',sd:'D',ver:'vK',at:[796,500],onde:'Lado direito, atrás do motor.',faz:'Partida a pedal das versões K e K1.',pn:'18D-E5620-00',
+ svg:()=>T('M738,516 L800,500',6,2)+R(794,494,14,10,3)},
+{id:'motor_part',nm:'Motor de partida',ly:'motor',sd:'C',ver:'vE',at:[673,467],onde:'Sobre a carcaça, atrás do cilindro e sob o carburador (posição aproximada).',faz:'Gira o motor na partida elétrica.',pn:'5HH-H1800-01',
+ svg:()=>R(652,458,42,18,5,'soft','rotate(-8 673 467)')+C(694,464,3)},
+// alimentacao
+{id:'torneira',nm:'Torneira de combustível',ly:'alimentacao',sd:'E',at:[664,346],onde:'Embaixo do tanque, lado esquerdo, na parte de trás da moldura, acima do carburador.',faz:'Abre e fecha a gasolina e seleciona a reserva.',pn:'18D-F4500-01',
+ svg:()=>R(657,338,14,16,3)+O('M664,346 L679,353')},
+{id:'mangueira',nm:'Mangueira de combustível',ly:'alimentacao',sd:'C',at:[663,380],onde:'Da torneira até o carburador.',faz:'Leva a gasolina por gravidade.',
+ svg:()=>O('M664,354 C661,374 663,392 668,410')+H('M664,354 C661,374 663,392 668,410')},
+{id:'carbu',nm:'Carburador Mikuni BS25',ly:'alimentacao',sd:'C',at:[680,426],onde:'Atrás do cabeçote, entre o motor e a caixa do filtro.',faz:'Mistura ar e gasolina. Tem afogador no próprio corpo e sensor de posição do acelerador; o parafuso de ajuste da marcha lenta fica do lado direito.',spec:'Marcha lenta 1.300–1.500 rpm · giclê de alta #130 · de baixa #20 · parafuso de mistura 2¼ voltas · boia 9,5–10,5 mm',
+ svg:()=>G('664,410 696,408 698,440 666,442','soft')+R(668,442,28,14,3)+O('M641,420 L664,422 M642,432 L665,434 M698,418 L704,418 M698,432 L704,434')},
+{id:'afogador',nm:'Alavanca do afogador',ly:'alimentacao',sd:'C',at:[661,394],onde:'No corpo do carburador.',faz:'Enriquece a mistura para a partida a frio.',
+ svg:()=>O('M670,410 L662,396')+C(661,394,3)},
+{id:'filtro',nm:'Caixa do filtro de ar',ly:'alimentacao',sd:'D',at:[800,440],onde:'Lado direito, sob o assento, atrás da tampa lateral direita (painel B, com trava de chave).',faz:'Filtra o ar da admissão. Filtro sujo deixa o motor sem força.',spec:'Inspecionar com mais frequência em poeira ou umidade',pn:'Elemento 18D-E4450-00',
+ svg:()=>G('704,396 800,392 806,470 760,500 704,480','soft')+R(724,410,58,50,3,'dash')+O('M780,496 L782,512')},
+{id:'escape',nm:'Escapamento',ly:'alimentacao',sd:'D',at:[930,543],onde:'Lado direito: sai da frente do cabeçote, passa sob o motor e sobe até atrás do eixo traseiro.',faz:'Curva do escape e silenciador com protetor de calor.',
+ svg:()=>O('M568,440 C552,476 550,560 572,594 C592,620 650,618 762,616')+P('M760,594 L1096,464 L1106,470 L1106,494 L1098,498 L762,618 Z')+O('M800,592 L1040,500')+H('M568,440 C552,476 550,560 572,594 C592,620 650,618 762,616')},
+// cabos
+{id:'manete_emb',nm:'Manete da embreagem e regulador',ly:'cabos',sd:'E',at:[526,201],onde:'Lado esquerdo do guidão.',faz:'O regulador (rosca com contraporca) na base da manete faz o ajuste fino da folga.',spec:'Folga na ponta da manete: 10–15 mm',
+ svg:()=>R(558,181,12,12,2)+T('M562,192 C548,195 534,199 516,205',5,2)+R(549,180,8,10,1,'','rotate(-20 553 185)')},
+{id:'cabo_emb',nm:'Cabo da embreagem',ly:'cabos',sd:'C',at:[468,270],onde:'Sai da manete esquerda, faz uma curva na frente da coluna de direção, desce pelo lado direito do quadro e passa por cima do cabeçote até o regulador e a alavanca no motor, atrás do cilindro (caminho conforme o manual do proprietário; posições exatas aproximadas).',faz:'Precisa de folga de percurso: com o guidão no batente, para qualquer lado, a folga na manete não pode mudar.',pn:'ED: 3D9-F6335-11 · K, K1 e E: 18D-26335-00',
+ svg:()=>O(clutchA,'cab sE')+O(clutchB,'cab sD')+H(clutchA)+H(clutchB)},
+{id:'reg_inf',nm:'Regulador inferior do cabo da embreagem',ly:'cabos',sd:'D',at:[674,448],onde:'Lado direito, logo atrás e acima do cabeçote, onde o cabo chega ao motor. O manual do proprietário chama de porca de ajuste da folga do manete da embreagem (cárter).',faz:'Ajuste grosso da folga: solte a contraporca e gire a porca. Use quando o regulador da manete chegar ao fim da rosca.',pn:'Fixador do cabo 18D-E5441-00',
+ svg:()=>R(669,439,10,18,2,'','rotate(-66 674 448)')+O('M688,458 L700,470')},
+{id:'cabos_acel',nm:'Cabos do acelerador',ly:'cabos',sd:'D',at:[560,356],onde:'Da manopla direita até o carburador, descendo pelo lado direito (trajeto aproximado).',faz:'São dois cabos: um abre e outro fecha a borboleta. Se esticarem ao virar o guidão, o giro sobe sozinho.',spec:'Folga na manopla: 3–7 mm (ajuste a marcha lenta antes)',pn:'18D-F6311-00 e 18D-F6312-00',
+ svg:()=>O(acel1,'cab')+O(acel2,'cab')+H(acel1)+R(566,172,50,15,6,'','rotate(-8 591 179)')},
+{id:'guia',nm:'Guia de cabo da mesa inferior',ly:'cabos',sd:'C',at:[461,349],onde:'Presa por baixo da mesa inferior.',faz:'Mantém cabos e mangueira no caminho certo quando o garfo gira. Cabo fora da guia pode esticar ao virar.',pn:'18D-F3389-00',
+ svg:()=>O('M455,327 L452,344 C452,353 470,353 470,344 L468,328')},
+{id:'cabo_freio_d',nm:'Cabo do freio dianteiro',ly:'cabos',sd:'D',ver:'vEK',at:[430,384],onde:'Da manete direita até o braço do tambor dianteiro.',faz:'Freio dianteiro mecânico das versões K, K1 e E.',pn:'18D-26341-00',
+ svg:()=>O('M556,190 C520,205 470,250 452,300 C438,345 418,420 398,486','cab')+H('M556,190 C520,205 470,250 452,300 C438,345 418,420 398,486')},
+{id:'mang_freio',nm:'Mangueira do freio',ly:'cabos',sd:'D',ver:'vED',at:[442,345],onde:'Do cilindro mestre na manete direita até a pinça, presa no garfo.',faz:'Leva o fluido do freio a disco.',spec:'Trocar a cada 4 anos ou se rachar',pn:'18D-F5872-10',
+ svg:()=>O('M530,166 C500,188 468,244 455,300 C440,350 424,430 400,490','cab')+H('M530,166 C500,188 468,244 455,300 C440,350 424,430 400,490')+R(422,430,8,6,1)},
+{id:'cabo_velo',nm:'Cabo do velocímetro',ly:'cabos',sd:'C',at:[375,438],onde:'Do cubo da roda dianteira até o painel, subindo pelo garfo.',faz:'Gira o velocímetro e o hodômetro.',spec:'Rosca no painel M12: 0,25 kgf·m',
+ svg:()=>O('M326,540 C345,470 400,402 438,352 C460,322 462,270 452,232','cab')+H('M326,540 C345,470 400,402 438,352 C460,322 462,270 452,232')+R(316,538,14,12,2)},
+// eletrico
+{id:'bateria',nm:'Bateria',ly:'eletrico',sd:'E',at:[737,426],onde:'Atrás da tampa lateral esquerda (painel A), sob o assento.',faz:'Alimenta partida, luzes e ignição.',spec:'12 V · 5 Ah (manual do proprietário: modelo XTZ-CL; catálogo: HTZ6)',pn:'18D-H2100-00',
+ svg:()=>R(714,398,46,56,2,'soft')+R(719,392,9,6,1)+R(746,392,9,6,1)},
+{id:'fusivel',nm:'Fusível principal',ly:'eletrico',sd:'E',at:[780,418],onde:'Atrás da tampa lateral esquerda (painel A), junto da bateria, com um fusível reserva.',faz:'Protege todo o circuito.',spec:'15 A em todas as versões',pn:'E e ED: 36Y-82151-00 · K e K1: 18D-H2151-00',
+ svg:()=>R(772,412,16,12,2)+O('M775,418 H785')},
+{id:'rele_part',nm:'Relé de partida',ly:'eletrico',sd:'E',ver:'vE',at:[780,438],onde:'Junto da bateria, atrás da tampa lateral esquerda.',faz:'Liga a bateria ao motor de partida quando você aperta o botão.',pn:'1D0-81940-02',
+ svg:()=>R(772,430,16,16,2)+O('M776,434 L784,442')},
+{id:'rele_conj',nm:'Relé de corte de partida',ly:'eletrico',sd:'C',ver:'vE',at:[813,384],onde:'Sob o assento (posição pelo mapa do catálogo).',faz:'Só libera a partida em neutro ou com a embreagem puxada.',pn:'5BP-81950-00',
+ svg:()=>R(804,376,18,16,2)},
+{id:'regulador',nm:'Retificador / regulador',ly:'eletrico',sd:'C',at:[699,357],onde:'Sob a traseira do tanque (posição pelo mapa do catálogo).',faz:'Converte a corrente do magneto e controla a carga da bateria.',pn:'54B-H1960-00',
+ svg:()=>R(684,346,30,22,2,'soft')+O('M690,346 V368 M696,346 V368 M702,346 V368 M708,346 V368')},
+{id:'cdi',nm:'CDI (unidade de ignição)',ly:'eletrico',sd:'C',at:[734,322],onde:'Sob a frente do assento, logo atrás do tanque.',faz:'Controla a faísca e recebe o sinal do sensor do acelerador.',spec:'Ponto de ignição: 7° antes do PMS a 1.400 rpm',
+ svg:()=>R(714,314,40,15,3,'soft','rotate(12 734 321)')+O('M720,318 L748,324')},
+{id:'bobina',nm:'Bobina de ignição',ly:'eletrico',sd:'C',at:[600,366],onde:'Sob o tanque, acima do cabeçote, presa ao quadro.',faz:'Eleva a tensão para a vela.',pn:'18D-H2310-00',
+ svg:()=>R(583,358,34,16,4,'soft','rotate(-8 600 366)')+C(588,372,3)},
+{id:'vela',nm:'Vela e cachimbo',ly:'eletrico',sd:'C',at:[572,422],onde:'No cabeçote, ligada à bobina pelo cabo de vela.',faz:'Faz a faísca da combustão.',spec:'NGK CR7HSA · folga dos eletrodos 0,6–0,7 mm',pn:'Vela 94700-00834 · cachimbo 5HH-H2370-01',
+ svg:()=>R(564,416,16,12,3,'','rotate(-20 572 422)')+O('M578,425 L588,429')+O('M588,374 C574,388 566,402 568,416','wire')},
+{id:'magneto',nm:'Magneto (estator e bobina de pulso)',ly:'eletrico',sd:'E',at:[616,567],onde:'Dentro da tampa esquerda do motor.',faz:'Gera a energia de carga e o sinal de ignição para o CDI.',
+ svg:()=>C(616,545,22)+Array.from({length:8},(_,i)=>O(`M${pol(616,545,13,i*45)}L${pol(616,545,20,i*45)}`)).join('')},
+{id:'neutro',nm:'Interruptor de neutro',ly:'eletrico',sd:'E',at:[716,560],onde:'Lado esquerdo do motor, perto do pinhão (posição pelo mapa do catálogo).',faz:'Acende a luz de neutro e libera a partida.',spec:'Torque: 0,13 kgf·m',pn:'5HH-H2540-02',
+ svg:()=>hex(716,560,5)},
+{id:'int_freio_t',nm:'Interruptor do freio traseiro',ly:'eletrico',sd:'D',at:[774,580],onde:'Lado direito, junto ao pedal do freio.',faz:'Acende a luz de freio pelo pedal.',pn:'3S9-H2530-01',
+ svg:()=>R(768,576,12,9,2)+O('M774,585 L766,594')},
+{id:'int_emb',nm:'Interruptor da embreagem',ly:'eletrico',sd:'E',ver:'vE',at:[565,196],onde:'Na base da manete da embreagem.',faz:'Avisa ao relé de corte que a embreagem está puxada.',pn:'5HH-H3980-20',
+ svg:()=>R(561,193,9,6,1)},
+{id:'chave',nm:'Chave de ignição',ly:'eletrico',sd:'C',at:[515,202],onde:'Na mesa superior, atrás do painel.',faz:'Liga e desliga o circuito principal.',spec:'Fixação na mesa: 0,7 kgf·m',
+ svg:()=>C(515,202,5)+O('M512,202 H518')},
+{id:'int_guidao',nm:'Interruptores do guidão',ly:'eletrico',sd:'C',at:[547,194],onde:'Junto às manoplas, dos dois lados.',faz:'Esquerdo: farol, pisca e buzina. Direito: botão de partida (E e ED).',
+ svg:()=>R(540,188,14,12,2,'','rotate(-8 547 194)')},
+{id:'farol',nm:'Farol',ly:'eletrico',sd:'C',at:[396,256],onde:'Na frente da carenagem do farol.',faz:'Farol alto e baixo.',spec:'Lâmpada halógena H4 12 V 35/35 W',pn:'Lâmpada 4AN-H4314-00',
+ svg:()=>E(396,256,8,46,'','rotate(-10 396 256)')+C(420,256,6,'o')},
+{id:'painel',nm:'Painel de instrumentos',ly:'eletrico',sd:'C',at:[453,196],onde:'Acima do farol, à frente do guidão, inclinado para o piloto.',faz:'Dois mostradores redondos: velocímetro com hodômetro e medidor de combustível (a K1 não tem o medidor), mais as luzes de neutro, farol alto, pisca e problema no motor.',
+ svg:()=>R(430,176,46,40,8,'soft','rotate(-28 453 196)')+C(453,196,13,'o')+O('M453,196 L460,189')},
+{id:'pisca_d',nm:'Piscas dianteiros',ly:'eletrico',sd:'C',at:[437,268],onde:'Nas laterais do suporte do farol.',faz:'Sinalização de direção.',spec:'12 V 10 W',
+ svg:()=>E(437,268,13,7)+O('M450,270 L466,276')},
+{id:'buzina',nm:'Buzina',ly:'eletrico',sd:'C',at:[512,432],onde:'Na frente, abaixo da coluna de direção, perto da fixação dianteira do motor.',faz:'Acionada pelo botão do lado esquerdo.',pn:'18D-H3371-20',
+ svg:()=>C(512,432,12)+C(512,432,5,'o')+O('M520,422 L528,412')},
+{id:'lanterna',nm:'Lanterna e luz de freio',ly:'eletrico',sd:'C',at:[1144,268],onde:'Ponta da rabeta.',faz:'Luz de posição e de freio.',spec:'Lâmpada 12 V 21/5 W',
+ svg:()=>G('1134,260 1156,256 1152,278 1132,282','soft')+O('M1138,268 L1150,266')},
+{id:'pisca_t',nm:'Piscas traseiros',ly:'eletrico',sd:'C',at:[1102,337],onde:'Sob a rabeta, no suporte da placa.',faz:'Sinalização de direção.',spec:'12 V 10 W',
+ svg:()=>E(1102,337,11,6.5)+O('M1113,335 L1124,330')},
+{id:'rele_pisca',nm:'Relé do pisca',ly:'eletrico',sd:'C',at:[839,404],onde:'Sob o assento, acima do eixo da balança (posição pelo mapa do catálogo).',faz:'Faz os piscas piscarem.',pn:'18D-H3350-00',
+ svg:()=>R(832,398,14,12,2)},
+{id:'sensor_comb',nm:'Sensor de nível de combustível',ly:'eletrico',sd:'C',at:[702,309],onde:'Na parte de baixo do tanque, atrás.',faz:'Boia que informa o nível ao painel. Não vem na K1.',pn:'18D-H5752-01',
+ svg:()=>R(695,304,14,10,2)+O('M702,304 L680,290')+C(677,288,4)},
+{id:'tps',nm:'Sensor de posição do acelerador',ly:'eletrico',sd:'C',at:[703,419],onde:'No corpo do carburador.',faz:'Informa ao CDI quanto o acelerador está aberto.',pn:'18D-H5885-00',
+ svg:()=>R(698,412,10,14,2)},
+{id:'chicote',nm:'Chicote principal',ly:'eletrico',sd:'C',at:[960,316],onde:'Corre do farol, sob o tanque, até a traseira, com ramais para guidão, bobina, motor e relés.',faz:'Toda a fiação. Assim como os cabos, o ramal do guidão precisa de folga para virar.',
+ svg:()=>O(harness,'wire')+O('M530,246 C540,230 546,212 547,200 M712,322 C690,380 650,470 630,520 M600,268 L600,358 M712,322 L700,346 M880,330 C860,360 845,385 839,398','wire')+H(harness)}
+];
+
+const svg=$('#bp'),card=$('#card'),fw=$('.figwrap');
+const byId={};parts.forEach(p=>byId[p.id]=p);
+// numeração fixa, definida pela vista lateral esquerda
+{const t=parts.filter(p=>p.at[1]<400).sort((a,b)=>a.at[0]-b.at[0]),b=parts.filter(p=>p.at[1]>=400).sort((a,b)=>a.at[0]-b.at[0]);let k=1;t.forEach(p=>p.n=k++);b.forEach(p=>p.n=k++)}
+
+// ---- vistas frontal e traseira: d > 0 = lado esquerdo da moto
+let S=1;
+const XN=d=>650+S*d,X=d=>XN(d).toFixed(1),A=(d,y)=>[+XN(d).toFixed(1),y];
+const RX=(d1,d2,y,h,rx,c)=>{const a=XN(d1),b=XN(d2);return R(Math.min(a,b).toFixed(1),y,Math.abs(b-a).toFixed(1),h,rx,c)};
+const EX=(d,y,rx,ry,c)=>E(X(d),y,rx,ry,c),CX=(d,y,r,c)=>C(X(d),y,r,c),both=f=>f(1)+f(-1);
+const F=v=>v==='frente',B=v=>v==='tras';
+const FRV={
+ roda_d:v=>F(v)&&{at:A(18,640),svg:RX(-17.5,17.5,408,292,17.5,'soft')+O(`M${X(-10)},442 V666 M${X(10)},442 V666`,'thin')+O(`M${X(-50)},554 H${X(50)}`)+both(k=>RX(46*k,54*k,548,12,2))},
+ roda_t:v=>B(v)&&{at:A(23,640),svg:RX(-22.5,22.5,390,310,22.5,'soft')+O(`M${X(-12)},431 V659 M${X(12)},431 V659`,'thin')+O(`M${X(-66)},545 H${X(66)}`)+both(k=>RX(60*k,68*k,540,10,2))},
+ paralama_d:v=>F(v)&&{at:A(-27,440),svg:O(`M${X(-27)},470 L${X(-27)},412 C${X(-27)},396 ${X(-15)},390 ${X(0)},390 C${X(15)},390 ${X(27)},396 ${X(27)},412 L${X(27)},470`)+O(`M${X(-20)},468 L${X(-20)},414 C${X(-20)},402 ${X(-10)},397 ${X(0)},397 C${X(10)},397 ${X(20)},402 ${X(20)},414 L${X(20)},468`,'thin')},
+ paralama_t:v=>B(v)&&{at:A(38,356),svg:P(`M${X(-38)},338 L${X(38)},338 L${X(30)},398 L${X(-30)},398 Z`,'soft')+RX(-50,50,398,85,3,'dash')+O(`M${X(-30)},380 C${X(-30)},366 ${X(30)},366 ${X(30)},380`)},
+ garfo:v=>F(v)&&{at:A(-47,500),svg:both(k=>RX(27*k,47*k,430,152,5,'soft')+RX(29.5*k,44.5*k,208,222,3)+CX(37*k,210,5))+O(`M${X(-37)},554 H${X(37)}`)},
+ mesa_inf:v=>F(v)&&{at:A(58,319),svg:RX(-58,58,311,16,3)+both(k=>CX(40*k,319,3))},
+ mesa_sup:v=>(F(v)||B(v))&&{at:A(-56,214),svg:RX(-56,56,207,14,3)+both(k=>CX(40*k,214,3))},
+ coluna:v=>F(v)&&{at:A(13,276),hid:1,svg:RX(-13,13,216,112,3)},
+ guidao:v=>(F(v)||B(v))&&{at:A(-100,200),svg:T(`M${X(-150)},196 C${X(-110)},196 ${X(-70)},200 ${X(-50)},210 L${X(50)},210 C${X(70)},200 ${X(110)},196 ${X(150)},196`,8,4)+both(k=>RX(124*k,186*k,181,15,6,'soft')+O(`M${X(110*k)},186 C${X(126*k)},150 ${X(144*k)},110 ${X(156*k)},96`)+EX(160*k,70,22,26))},
+ manete_emb:v=>F(v)&&{at:A(156,205),svg:RX(104,116,180,12,2)+T(`M${X(116)},196 C${X(134)},202 ${X(156)},204 ${X(178)},202`,5,2)},
+ manete_freio:v=>F(v)&&{at:A(-104,150),svg:`<g class="vED">${RX(-116,-92,144,22,3)}</g>`+RX(-116,-104,180,12,2)+O(`M${X(-116)},196 C${X(-134)},202 ${X(-156)},204 ${X(-178)},202`)},
+ int_guidao:v=>(F(v)||B(v))&&{at:A(-112,190),svg:both(k=>RX(106*k,122*k,182,16,3))},
+ cabo_emb:v=>{if(!F(v))return;const d=`M${X(110)},186 C${X(100)},230 ${X(40)},256 ${X(12)},300 C${X(-16)},330 ${X(-30)},380 ${X(-30)},436`;return{at:A(30,262),svg:O(d,'cab')+H(d)}},
+ cabos_acel:v=>{if(!F(v))return;const a=`M${X(-116)},186 C${X(-110)},230 ${X(-62)},258 ${X(-54)},300 C${X(-48)},332 ${X(-30)},380 ${X(-12)},410`,b=`M${X(-120)},188 C${X(-114)},232 ${X(-66)},260 ${X(-58)},302 C${X(-52)},334 ${X(-34)},382 ${X(-16)},412`;return{at:A(-56,300),svg:O(a,'cab')+O(b,'cab')+H(a)}},
+ cabo_velo:v=>{if(!F(v))return;const d=`M${X(25)},546 C${X(30)},480 ${X(34)},330 ${X(24)},232`;return{at:A(30,440),svg:O(d,'cab')+H(d)+RX(18,32,540,12,2)}},
+ mang_freio:v=>{if(!F(v))return;const d=`M${X(-104)},166 C${X(-100)},222 ${X(-62)},300 ${X(-56)},360 C${X(-50)},420 ${X(-46)},470 ${X(-40)},490`;return{at:A(-57,360),svg:O(d,'cab')+H(d)}},
+ cabo_freio_d:v=>{if(!F(v))return;const d=`M${X(-112)},190 C${X(-100)},232 ${X(-62)},300 ${X(-56)},360 C${X(-50)},420 ${X(-40)},480 ${X(-32)},494`;return{at:A(-57,384),svg:O(d,'cab')+H(d)}},
+ disco:v=>F(v)&&{at:A(-48,500),svg:RX(-24,-20,492,124,1)+RX(-48,-26,478,50,4,'soft')},
+ tambor_d:v=>F(v)&&{at:A(-32,496),svg:RX(-26,-20,500,108,2)+O(`M${X(-28)},532 L${X(-32)},494`)},
+ guia:v=>F(v)&&{at:A(9,346),svg:O(`M${X(-9)},328 L${X(-9)},346 C${X(-9)},354 ${X(9)},354 ${X(9)},346 L${X(9)},328`)},
+ farol:v=>F(v)&&{at:A(-30,228),svg:CX(0,256,34,'o')+CX(0,256,8,'o')+O(`M${X(-24)},234 L${X(24)},234`,'thin')},
+ carenagem_farol:v=>F(v)&&{at:A(46,272),svg:CX(0,256,42,'soft')+both(k=>O(`M${X(42*k)},262 L${X(32*k)},262`))},
+ painel:v=>F(v)?{at:A(-46,182),svg:P(`M${X(-44)},214 L${X(-48)},178 C${X(-38)},166 ${X(38)},166 ${X(48)},178 L${X(44)},214`,'o')}:B(v)&&{at:A(-50,182),svg:RX(-50,50,168,46,12,'soft')+CX(-24,191,17,'o')+CX(24,191,17,'o')},
+ chave:v=>B(v)&&{at:A(0,214),svg:CX(0,214,5)+O(`M${X(-3)},214 H${X(3)}`)},
+ pisca_d:v=>F(v)&&{at:A(82,268),svg:both(k=>EX(82*k,268,13,9)+O(`M${X(69*k)},267 L${X(44*k)},264`))},
+ buzina:v=>F(v)&&{at:A(20,432),hid:1,svg:CX(20,432,12)+CX(20,432,5,'o')},
+ tanque:v=>(F(v)||B(v))&&{at:A(F(v)?-80:80,290),svg:O(`M${X(-80)},318 C${X(-84)},280 ${X(-60)},236 ${X(0)},232 C${X(60)},236 ${X(84)},280 ${X(80)},318`)},
+ molduras:v=>(F(v)||B(v))&&{at:A(100,360),svg:both(k=>P(`M${X(70*k)},300 C${X(96*k)},318 ${X(104*k)},360 ${X(98*k)},392 L${X(62*k)},392 C${X(64*k)},360 ${X(64*k)},330 ${X(70*k)},300 Z`,'soft'))},
+ assento:v=>B(v)&&{at:A(-60,272),svg:O(`M${X(-60)},300 L${X(-60)},266 C${X(-56)},252 ${X(-30)},246 ${X(0)},246 C${X(30)},246 ${X(56)},252 ${X(60)},266 L${X(60)},300`)},
+ rabeta:v=>B(v)&&{at:A(52,300),svg:P(`M${X(-52)},334 L${X(-46)},262 C${X(-30)},252 ${X(30)},252 ${X(46)},262 L${X(52)},334 Z`,'soft')},
+ lanterna:v=>B(v)&&{at:A(-36,262),svg:P(`M${X(-36)},258 L${X(36)},258 L${X(30)},280 C${X(15)},285 ${X(-15)},285 ${X(-30)},280 Z`,'soft')+O(`M${X(-26)},266 L${X(26)},266`,'thin')},
+ pisca_t:v=>B(v)&&{at:A(-84,337),svg:both(k=>EX(84*k,337,12,9)+O(`M${X(72*k)},336 L${X(46*k)},334`))},
+ alca:v=>B(v)&&{at:A(66,272),svg:T(`M${X(-66)},306 C${X(-66)},270 ${X(-62)},240 ${X(-40)},236 L${X(40)},236 C${X(62)},240 ${X(66)},270 ${X(66)},306`,7,3)},
+ tampa_lat:v=>B(v)&&{at:A(-84,400),svg:both(k=>O(`M${X(76*k)},348 C${X(86*k)},380 ${X(86*k)},420 ${X(74*k)},452`))},
+ amort:v=>B(v)&&{at:A(-58,430),svg:both(k=>CX(58*k,377,6)+CX(58*k,505,6)+O(`M${X(58*k)},384 `+Array.from({length:9},(_,i)=>`L${X(58*k+(i%2?9:-9))},${392+i*9}`).join(' ')+` L${X(58*k)},470`)+RX(58*k-7,58*k+7,470,29,2,'soft'))},
+ balanca:v=>B(v)&&{at:A(-52,540),svg:both(k=>RX(44*k,58*k,528,24,3,'soft'))},
+ coroa:v=>B(v)&&{at:A(36,580),svg:RX(33,39,499,92,2)},
+ freio_t:v=>B(v)&&{at:A(-40,588),svg:RX(-30,-26,487,116,2)+O(`M${X(-32)},560 L${X(-40)},586`)},
+ escape:v=>{if(F(v)){const d=`M${X(-6)},440 C${X(-22)},470 ${X(-50)},520 ${X(-62)},594`;return{at:A(-42,505),svg:O(d)+H(d)+RX(-104,-74,464,154,14,'dash')}}if(B(v))return{at:A(-70,481),svg:EX(-70,481,15,18,'soft')+O(`M${X(-70)},463 L${X(-82)},594 M${X(-70)},499 L${X(-62)},612`,'dash')}},
+ carcaca:v=>(F(v)||B(v))&&{at:A(-82,560),svg:P(`M${X(-82)},480 C${X(-82)},472 ${X(-72)},470 ${X(-60)},470 L${X(60)},470 C${X(72)},470 ${X(82)},472 ${X(82)},480 L${X(82)},596 C${X(82)},604 ${X(74)},606 ${X(66)},606 L${X(-66)},606 C${X(-74)},606 ${X(-82)},604 ${X(-82)},596 Z`,'soft')},
+ tampa_e:v=>(F(v)||B(v))&&{at:A(95,545),svg:O(`M${X(82)},501 C${X(97)},510 ${X(97)},580 ${X(82)},589`)},
+ emb_conj:v=>(F(v)||B(v))&&{at:A(-95,537),svg:O(`M${X(-82)},499 C${X(-97)},510 ${X(-97)},565 ${X(-82)},575`)},
+ cilindro:v=>F(v)&&{at:A(44,476),svg:RX(-36,36,440,66,4,'soft')+RX(-40,40,396,50,10)+[450,460,470,480,490,500].map(y=>O(`M${X(-44)},${y} H${X(44)}`)).join('')+[408,420,432].map(y=>O(`M${X(-46)},${y} H${X(46)}`,'thin')).join('')},
+ vela:v=>F(v)&&{at:A(40,422),svg:RX(30,44,416,12,3)+O(`M${X(37)},416 C${X(40)},400 ${X(30)},380 ${X(20)},372`,'wire')},
+ pedaleira:v=>(F(v)||B(v))&&{at:A(150,586),svg:both(k=>RX(110*k,150*k,581,11,5,'soft'))+O(`M${X(-110)},594 H${X(110)}`,'thin')},
+ pedaleira_g:v=>B(v)&&{at:A(-150,517),svg:both(k=>RX(120*k,150*k,512,10,5,'soft')+O(`M${X(96*k)},470 L${X(124*k)},512`))},
+ cambio:v=>F(v)&&{at:A(132,593),svg:RX(108,132,588,10,4)+O(`M${X(96)},572 L${X(110)},590`)},
+ pedal_freio:v=>F(v)&&{at:A(-132,601),svg:RX(-132,-108,596,10,4)+O(`M${X(-96)},590 L${X(-110)},598`)},
+ cav_lat:v=>(F(v)||B(v))&&{at:A(118,600),svg:T(`M${X(60)},606 L${X(118)},596`,8,4)},
+ quadro:v=>F(v)&&{at:A(0,350),svg:T(`M${X(0)},300 L${X(0)},470`,11,7)}
+};
+
+const VW={esquerda:'Lateral esquerda',direita:'Lateral direita',frente:'Frente',traseira:'Traseira'};
+const VK={esquerda:'esq',direita:'dir',frente:'frente',traseira:'tras'};
+let view='esq';
+function items(v){
+ if(v==='esq'||v==='dir')return parts.map(p=>({p,svg:p.svg(),at:v==='dir'?[1300-p.at[0],p.at[1]]:p.at,far:v==='esq'?p.sd==='D':p.sd==='E'}));
+ S=v==='frente'?1:-1;
+ return parts.map(p=>{const f=FRV[p.id],o=f&&f(v);return o?{p,svg:o.svg,at:o.at,far:!!o.hid}:null}).filter(Boolean);
+}
+function spread(xs,min,max){
+ const n=xs.length;if(!n)return xs;const gap=Math.min(n>1?(max-min)/(n-1):0,40);
+ for(let i=0;i<n;i++)xs[i]=Math.max(xs[i],min,i?xs[i-1]+gap:min);
+ if(xs[n-1]>max){xs[n-1]=max;for(let i=n-2;i>=0;i--)xs[i]=Math.min(xs[i],xs[i+1]-gap)}
+ return xs;
+}
+function balloon(o,x,y){
+ const p=o.p,[ax,ay]=o.at,dx=ax-x,dy=ay-y,d=Math.hypot(dx,dy)||1,sx=x+dx/d*12,sy=y+dy/d*12;
+ return `<g class="bl${p.ver?' '+p.ver:''}" data-id="${p.id}" data-ly="${p.ly}" data-sd="${p.sd}" tabindex="0" role="button" aria-label="${p.n}. ${p.nm}"><line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${ax}" y2="${ay}"/><circle class="dot" cx="${ax}" cy="${ay}" r="2.4"/><circle class="b" cx="${x.toFixed(1)}" cy="${y}" r="12"/><text x="${x.toFixed(1)}" y="${y+.5}">${p.n}</text></g>`;
+}
+const AR='marker-start="url(#ar)" marker-end="url(#ar)"';
+function dims(v){
+ if(v==='esq'||v==='dir'){
+  const r=v==='dir',m=x=>r?+(1300-x).toFixed(1):x,ta=a=>!r?a:a==='end'?'start':a==='start'?'end':a;
+  const t=(x,y,a,s,rot)=>`<text class="dt" x="${m(x)}" y="${y}" text-anchor="${ta(a)}"${rot?` transform="rotate(-90 ${m(x)} ${y})"`:''}>${s}</text>`;
+  const L=(x1,y1,x2,y2,c,ar,st)=>`<path class="${c}" d="M${m(x1)},${y1} L${m(x2)},${y2}"${ar?' '+AR:''}${st?` style="${st}"`:''}/>`;
+  return L(150,700,1250,700,'ext',0,'stroke-width:1.4;opacity:1')+`<rect x="${r?50:150}" y="700" width="1100" height="9" fill="url(#hatch)"/>`
+  +[[194,706,194,760],[1162,444,1162,760],[340,572,340,735],[985,572,985,735],[830,310,1204,310],[1206,170,1240,170],[600,620,700,620]].map(a=>L(...a,'ext')).join('')
+  +L(196,752,1160,752,'dim',1)+t(678,744,'middle','comprimento total 1.950')
+  +L(342,728,983,728,'dim',1)+t(662,720,'middle','entre-eixos 1.290')
+  +L(1232,698,1232,172,'dim',1)+t(1224,440,'middle','altura 1.060 (ED 1.090)',1)
+  +L(1196,698,1196,312,'dim',1)+t(1188,505,'middle','assento 780',1)
+  +L(690,698,690,622,'dim',1)+t(698,664,'start','vão livre 160')
+  +L(295,700,295,604,'ext',0,'stroke-dasharray:4 4')+`<path class="dim" d="M${m(295)},630 A70,70 0 0,${r?0:1} ${m(326.1)},637.3"/>`+t(289,622,'end','cáster 26°20′')
+  +L(297,714,338,714,'dim',1)+t(290,719,'end','trail 90')
+  +t(24,786,'start','cotas em mm · desenho esquemático, sem escala');
+ }
+ const fr=v==='frente';
+ return `<path class="ext" d="M400,700 H900" style="stroke-width:1.4;opacity:1"/><rect x="400" y="700" width="500" height="9" fill="url(#hatch)"/>`
+ +`<path class="ext" d="M650,24 V716" style="stroke-dasharray:16 4 2 4;opacity:.5"/>`
+ +`<path class="ext" d="M464,206 V752 M836,206 V752 M700,170 H1010 M560,620 H610" style="stroke-dasharray:4 4"/>`
+ +`<path class="dim" d="M466,744 H834" ${AR}/><text class="dt" x="650" y="736" text-anchor="middle">largura total 745</text>`
+ +`<path class="dim" d="M1000,698 V172" ${AR}/><text class="dt" x="992" y="440" text-anchor="middle" transform="rotate(-90 992 440)">altura 1.060 (ED 1.090)</text>`
+ +`<path class="dim" d="M560,698 V622" ${AR}/><text class="dt" x="552" y="664" text-anchor="end">vão livre 160</text>`
+ +`<text class="dt" x="${fr?676:680}" y="688">${fr?'pneu 2,75-18 (≈70 mm)':'pneu 90/90-18 (90 mm)'}</text>`
+ +`<text class="dt" x="24" y="770">${fr?'vista frontal: a esquerda da moto aparece à direita':'vista traseira: a esquerda da moto aparece à esquerda'}</text>`
+ +`<text class="dt" x="24" y="790">${fr?'alturas pela vista lateral · larguras conferidas com fotos de uma Factor 125i; largura total e pneu oficiais':'alturas pela vista lateral · larguras estimadas, exceto largura total e pneu'}</text>`;
+}
+function DEFTXT(){
+ const far=view==='esq'?'tracejado: lado direito, por trás':view==='dir'?'tracejado: lado esquerdo, por trás':'tracejado: peça escondida atrás de outra';
+ const solid=view==='esq'?'linha cheia: lado esquerdo':view==='dir'?'linha cheia: lado direito':'linha cheia: peça visível';
+ return `<h3>Como ler a prancha</h3><ul class="lg"><li><i></i>${solid}</li><li><i class="s2"></i>${far}</li><li><i class="s3"></i>coral: cabos de comando</li><li><i class="s4"></i>azul-gelo: sistema elétrico</li><li><i class="s5"></i>traço-ponto: linhas de centro</li></ul><p style="margin:0">Passe o mouse ou toque numa peça ou num número. Clique para fixar a ficha e ver os diagramas do catálogo e do manual.</p>`;
+}
+let pinned=null;
+function render(){
+ const its=items(view),dir=view==='dir';
+ const body=[...its].sort((a,b)=>ZL[a.p.ly]-ZL[b.p.ly]).map(o=>`<g class="pt${o.p.ver?' '+o.p.ver:''}${o.far?' far':''}" data-id="${o.p.id}" data-ly="${o.p.ly}" data-sd="${o.p.sd}">${o.svg}</g>`).join('');
+ $('#parts').innerHTML=dir?`<g transform="translate(1300 0) scale(-1 1)">${body}</g>`:body;
+ const tp=its.filter(o=>o.at[1]<400).sort((a,b)=>a.at[0]-b.at[0]),bt=its.filter(o=>o.at[1]>=400).sort((a,b)=>a.at[0]-b.at[0]);
+ const tx=spread(tp.map(o=>o.at[0]),dir?18:350,dir?950:1282),bx=spread(bt.map(o=>o.at[0]),24,1276);
+ $('#balloons').innerHTML=tp.map((o,i)=>balloon(o,tx[i],i%2?40:15)).join('')+bt.map((o,i)=>balloon(o,bx[i],i%2?850:816)).join('');
+ $('#dims').innerHTML=dims(view);
+ svg.dataset.view=view;fw.classList.toggle('cr',dir);
+ svg.setAttribute('aria-label',VW[Object.keys(VK).find(k=>VK[k]===view)]+' da Factor YBR 125 com peças numeradas');
+ document.querySelectorAll('#vw button').forEach(b=>b.setAttribute('aria-pressed',VK[b.dataset.v]===view));
+ if(pinned){pinned=pinned.filter(id=>its.some(o=>o.p.id===id));if(!pinned.length)pinned=null}
+ if(pinned){mark(pinned);if(!$('#diag').matches('[aria-pressed=true]'))show(pinned[0])}else{mark(null);show(null)}
+}
+function setView(k,push){view=VK[k]||'esq';render();if(push){try{history.replaceState(null,'','#'+k)}catch(e){}}}
+
+// ficha
+const DIAG=['manete_emb','int_emb','cabo_emb','guia','reg_inf','alav_imp','emb_conj'];
+const DIAGTXT=`<div class="ch"><h3>Caminho da embreagem</h3><button class="x" aria-label="Fechar">×</button></div><ol>
+<li>Com o guidão reto, meça a folga na ponta da manete: 10–15 mm.</li>
+<li>Vire até o batente esquerdo e depois o direito. Se a folga diminuir, o cabo está esticando no caminho.</li>
+<li>Siga o cabo da manete até o motor: ele faz uma curva na frente da coluna de direção, desce pelo lado direito do quadro e passa por cima do cabeçote. Não pode estar esticado, com dobra forte, fora da guia ou preso por abraçadeira ou chicote.</li>
+<li>Regule no regulador da manete; se acabar a rosca, use a porca de ajuste do lado direito do motor, atrás do cabeçote.</li>
+<li>Se continuar patinando com o guidão reto: óleo JASO MA 20W-50 (1,0 L) e, depois, o kit de embreagem 5RM-WE631-00.</li></ol>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function info(p){
+ return `<div class="ch"><span class="num">${p.n}</span><h3>${esc(p.nm)}</h3><button class="x" aria-label="Fechar">×</button></div>
+ <p class="tags">${LY[p.ly]} · ${SD[p.sd]}${p.ver?' · '+VR[p.ver]:''}</p>${dgThumbs(p)}<dl>
+ <dt>Onde fica</dt><dd>${esc(p.onde)}</dd><dt>Função</dt><dd>${esc(p.faz)}</dd>
+ ${p.spec?`<dt>Especificação</dt><dd>${esc(p.spec)}</dd>`:''}${p.pn?`<dt>Código no catálogo</dt><dd>${esc(p.pn)}</dd>`:''}</dl>`;
+}
+function mark(ids){
+ svg.classList.toggle('sel',!!ids);
+ svg.querySelectorAll('.hot').forEach(e=>e.classList.remove('hot'));
+ if(ids)ids.forEach(id=>svg.querySelectorAll(`[data-id="${id}"]`).forEach(e=>e.classList.add('hot')));
+}
+function show(id){card.innerHTML=id?info(byId[id]):DEFTXT()}
+function hover(id){if(pinned)return;mark(id?[id]:null);show(id)}
+function pin(id){pinned=[id];$('#diag').setAttribute('aria-pressed','false');mark(pinned);show(id)}
+function unpin(){pinned=null;$('#diag').setAttribute('aria-pressed','false');mark(null);show(null)}
+svg.addEventListener('pointerover',e=>{const g=e.target.closest('[data-id]');hover(g?g.dataset.id:null)});
+svg.addEventListener('pointerleave',()=>hover(null));
+svg.addEventListener('click',e=>{const g=e.target.closest('[data-id]');g?pin(g.dataset.id):unpin()});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.bl');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pin(g.dataset.id)}});
+svg.addEventListener('focusin',e=>{const g=e.target.closest('.bl');if(g&&!pinned){mark([g.dataset.id]);show(g.dataset.id)}});
+card.addEventListener('click',e=>{if(e.target.closest('.x'))unpin()});
+$('#diag').addEventListener('click',e=>{
+ const b=e.currentTarget;
+ if(b.getAttribute('aria-pressed')==='true'){unpin();return}
+ if(view!=='esq')setView('esquerda',1);
+ pinned=DIAG;mark(DIAG);card.innerHTML=DIAGTXT;b.setAttribute('aria-pressed','true');
+ svg.classList.remove('h-cabos','h-motor');document.querySelectorAll('#layers button[data-ly=cabos],#layers button[data-ly=motor]').forEach(x=>x.setAttribute('aria-pressed','true'));
+});
+$('#vw').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v,1)});
+addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(VK[k]&&VK[k]!==view)setView(k)});
+// peça -> diagramas: ['c',fig,[itens]] catálogo | ['m','pág-img'] manual do proprietário
+const DG={
+ quadro:[['c',17,[1,2,7,8]],['m','108-092']],
+ tanque:[['c',23,[1,25]],['m','031-024'],['m','032-025']],
+ molduras:[['c',23,[6,7,8,28,29]]],
+ assento:[['c',24,[1]],['m','036-031']],
+ tampa_lat:[['c',19,[1,2,5]],['m','058-038'],['m','058-039'],['m','058-040']],
+ ferramentas:[['c',17,[17]],['m','050-037']],
+ rabeta:[['c',24,[5,6,7]]],
+ alca:[['c',24,[12]],['m','037-034']],
+ carenagem_farol:[['c',38,[8]]],
+ paralama_d:[['c',18,[1,2]]],
+ paralama_t:[['c',18,[6]]],
+ pedaleira:[['c',32,[12,16]]],
+ pedaleira_g:[['c',32,[25,26,28,31]]],
+ cav_lat:[['c',32,[19]],['m','084-072']],
+ cav_cen:[['c',32,[1]],['m','084-072']],
+ coluna:[['c',21,[1,2,3,4,5]],['m','086-074']],
+ mesa_sup:[['c',21,[9,12]]],
+ mesa_inf:[['c',22,[33]]],
+ guidao:[['c',30,[1,12,13]]],
+ garfo:[['c',22,[1,17]],['m','085-073']],
+ balanca:[['c',20,[1,7]]],
+ amort:[['c',20,[15]],['m','037-033']],
+ roda_d:[['c',25,[1,11],'ED'],['c',26,[1,30],'K, K1 e E'],['m','093-082']],
+ roda_t:[['c',28,[1,33],'ED'],['c',29,[1,38],'K, K1 e E'],['m','095-087']],
+ disco:[['c',27,[1,3,6]],['m','077-064']],
+ tambor_d:[['c',26,[5,6,17]],['m','077-063']],
+ freio_t:[['c',28,[8,9,13],'ED'],['c',29,[8,9,13],'K, K1 e E'],['m','075-061'],['m','078-065']],
+ pedal_freio:[['c',32,[3,6]],['m','030-023'],['m','075-060']],
+ manete_freio:[['c',31,[1,4,8,11],'ED'],['c',40,[1,2,7],'K, K1 e E'],['m','030-022'],['m','074-059'],['m','079-066']],
+ carcaca:[['c',9,[1]],['m','108-093']],
+ cilindro:[['c',1,[1,18]]],
+ tampa_e:[['c',10,[1,8,9]]],
+ emb_conj:[['c',13,[5,7,8,9,10,11]],['c',10,[14]]],
+ alav_imp:[['c',13,[13,14,20,21]]],
+ pinhao:[['c',14,[26,27]],['c',10,[12]]],
+ corrente:[['c',28,[37],'ED'],['m','080-067'],['m','081-068']],
+ coroa:[['c',28,[21,22],'ED'],['c',29,[21,22],'K, K1 e E']],
+ cambio:[['c',16,[7,9]],['m','030-021'],['m','046-036']],
+ oleo_enc:[['c',10,[20]],['m','061-045'],['m','061-046']],
+ dreno:[['c',5,[8,10]],['m','062-047']],
+ pedal_part:[['c',11,[1,11]],['m','035-030']],
+ motor_part:[['c',34,[1]]],
+ torneira:[['c',23,[16,21]],['m','034-026'],['m','034-027'],['m','034-028']],
+ mangueira:[['c',23,[26]]],
+ carbu:[['c',7,[1,23,25]],['c',6,[1]],['m','066-053']],
+ afogador:[['c',7,[38]],['m','035-029']],
+ filtro:[['c',6,[5,6,7,8]],['m','063-048'],['m','064-049'],['m','064-050'],['m','065-052']],
+ escape:[['c',8,[1,2]]],
+ manete_emb:[['c',40,[13,14,19]],['m','029-019'],['m','073-057']],
+ cabo_emb:[['c',30,[7]],['m','073-057'],['m','074-058']],
+ reg_inf:[['c',9,[11]],['m','074-058']],
+ cabos_acel:[['c',30,[4,6]],['m','066-054']],
+ guia:[['c',21,[17]]],
+ cabo_freio_d:[['c',30,[9]],['m','093-082']],
+ mang_freio:[['c',31,[16,17,18,19,20]]],
+ cabo_velo:[['c',36,[24]]],
+ bateria:[['c',41,[1,2,3,4]],['c',19,[11]],['m','087-075']],
+ fusivel:[['c',41,[9,10]],['m','088-076']],
+ rele_part:[['c',41,[8]]],
+ rele_conj:[['c',41,[7]]],
+ regulador:[['c',41,[5]]],
+ cdi:[['c',42,[6,7]]],
+ bobina:[['c',42,[1]]],
+ vela:[['c',42,[3]],['m','059-042'],['m','059-043'],['m','060-044']],
+ magneto:[['c',33,[1,2]]],
+ neutro:[['c',42,[4]]],
+ int_freio_t:[['c',41,[16]],['m','076-062']],
+ int_emb:[['c',40,[20]]],
+ chave:[['c',41,[12,13]],['m','024-011']],
+ int_guidao:[['c',40,[8,11]],['m','027-017'],['m','028-018']],
+ farol:[['c',38,[1,3,6]],['m','089-077'],['m','090-078']],
+ painel:[['c',36,[1,2,3],'K, E e ED'],['c',37,[1,2],'K1'],['m','025-014'],['m','026-015'],['m','027-016']],
+ pisca_d:[['c',35,[1,5]],['m','091-081']],
+ buzina:[['c',42,[9]]],
+ lanterna:[['c',39,[1,3]],['m','090-080']],
+ pisca_t:[['c',35,[9,13]]],
+ rele_pisca:[['c',42,[8]]],
+ sensor_comb:[['c',41,[19]]],
+ tps:[['c',7,[12]]],
+ chicote:[['c',41,[17,23]]]
+};
+// manual do proprietário: título, página impressa, legenda
+const MC={
+ '024-011':['Posições da chave de ignição','3-1',[]],
+ '025-014':['Luzes indicadoras do painel','3-2',[['1','Luz de advertência de problema no motor'],['2','Luz indicadora de ponto morto'],['3','Luz indicadora do pisca'],['4','Luz indicadora do farol alto']]],
+ '026-015':['Velocímetro e hodômetros','3-3',[['1','Velocímetro'],['2','Hodômetro'],['3','Botão de reajuste'],['4','Hodômetro parcial']]],
+ '027-016':['Medidor de combustível','3-4',[['1','Medidor de combustível']]],
+ '027-017':['Interruptores do guidão, lado esquerdo','3-4',[['1','Interruptor do pisca'],['2','Interruptor da buzina'],['3','Interruptor do farol alto/baixo']]],
+ '028-018':['Interruptor de partida, lado direito','3-5',[['1','Interruptor de partida']]],
+ '029-019':['Manete da embreagem','3-6',[['1','Manete da embreagem']]],
+ '030-021':['Pedal de câmbio','3-7',[['1','Pedal de câmbio']]],
+ '030-022':['Manete do freio','3-7',[['1','Manete do freio']]],
+ '030-023':['Pedal do freio','3-7',[['1','Pedal do freio']]],
+ '031-024':['Tampa do tanque de combustível','3-8',[['1','Tampa do tanque de combustível']]],
+ '032-025':['Nível máximo de abastecimento','3-9',[['1','Tubo de abastecimento'],['2','Nível máximo de combustível']]],
+ '034-026':['Torneira de combustível: OFF (fechada)','3-11',[]],
+ '034-027':['Torneira de combustível: ON (normal)','3-11',[]],
+ '034-028':['Torneira de combustível: RES (reserva)','3-11',[]],
+ '035-029':['Alavanca do afogador','3-12',[['1','Alavanca do afogador']]],
+ '035-030':['Pedal de partida (K e K1)','3-12',[['1','Pedal de partida']]],
+ '036-031':['Remoção do assento','3-13',[['1','Parafuso']]],
+ '037-033':['Ajuste da pré-carga da mola do amortecedor','3-14',[['1','Anel de ajuste da pré-carga da mola'],['2','Indicador de posição']]],
+ '037-034':['Ganchos de fixação da bagagem','3-14',[['1','Gancho de fixação da bagagem']]],
+ '046-036':['Padrão de marchas','5-3',[['1','Pedal de câmbio'],['2','Posição do ponto morto (N)']]],
+ '050-037':['Kit de ferramentas, atrás do painel A','6-2',[['1','Kit de ferramentas do proprietário']]],
+ '058-038':['Painel A (tampa lateral esquerda)','6-10',[['1','Painel A']]],
+ '058-039':['Painel B (tampa lateral direita)','6-10',[['1','Painel B']]],
+ '058-040':['Remoção do painel A','6-10',[['1','Parafuso / trava do painel']]],
+ '059-042':['Cachimbo da vela, no cabeçote','6-11',[['1','Cachimbo da vela de ignição']]],
+ '059-043':['Remoção da vela','6-11',[['1','Chave de vela']]],
+ '060-044':['Folga dos eletrodos da vela (0,6–0,7 mm)','6-12',[['1','Folga da vela de ignição']]],
+ '061-045':['Tampa de abastecimento e vareta de óleo','6-13',[['1','Vareta']]],
+ '061-046':['Marcas de nível da vareta de óleo','6-13',[['1','Vareta'],['2','Marca de nível máximo'],['3','Marca de nível mínimo']]],
+ '062-047':['Parafuso de dreno do óleo','6-14',[['1','Parafuso de dreno do óleo do motor'],['2','Gaxeta'],['3','Recipiente']]],
+ '063-048':['Tampa do filtro de ar, atrás do painel B','6-15',[['1','Parafuso']]],
+ '064-049':['Fixador do elemento do filtro de ar','6-16',[['1','Fixador']]],
+ '064-050':['Elemento do filtro de ar','6-16',[['1','Elemento do filtro de ar'],['2','Guia']]],
+ '065-052':['Bujão da mangueira de verificação do filtro','6-17',[['1','Bujão da mangueira de verificação']]],
+ '066-053':['Parafuso de ajuste da marcha lenta (1.300–1.500 rpm)','6-18',[['1','Parafuso de ajuste da marcha lenta']]],
+ '066-054':['Folga da manopla do acelerador (3–7 mm)','6-18',[['1','Folga da manopla do acelerador'],['2','Contraporca'],['3','Porca de ajuste']]],
+ '073-057':['Ajuste da folga na manete da embreagem (10–15 mm)','6-25',[['1','Capa de borracha'],['2','Contraporca'],['3','Parafuso de ajuste da folga'],['4','Folga do manete da embreagem']]],
+ '074-058':['Ajuste da folga no motor (cárter)','6-26',[['1','Porca de ajuste da folga do manete da embreagem'],['(a)','Aumenta a folga'],['(b)','Diminui a folga']]],
+ '074-059':['Ajuste da folga do manete do freio (10–15 mm)','6-26',[['1','Contraporca'],['2','Parafuso de ajuste'],['3','Folga do manete do freio']]],
+ '075-060':['Folga do pedal do freio','6-27',[['1','Folga do pedal do freio']]],
+ '075-061':['Ajuste do freio traseiro na vareta','6-27',[['1','Porca de ajuste']]],
+ '076-062':['Interruptor da luz do freio traseiro','6-28',[['1','Interruptor da luz do freio traseiro'],['2','Porca de ajuste do interruptor']]],
+ '077-063':['Indicador de desgaste da sapata dianteira','6-29',[['1','Marca limite de desgaste'],['2','Indicador de desgaste']]],
+ '077-064':['Indicador de desgaste da pastilha (ED)','6-29',[['1','Ranhura indicadora de desgaste']]],
+ '078-065':['Indicador de desgaste da sapata traseira','6-30',[['1','Marca limite de desgaste'],['2','Indicador de desgaste']]],
+ '079-066':['Reservatório do fluido de freio (ED)','6-31',[['1','Marca do nível mínimo']]],
+ '080-067':['Folga da corrente (20–30 mm)','6-32',[['1','Folga da corrente de transmissão']]],
+ '081-068':['Ajuste da corrente no esticador','6-33',[['1','Contraporca'],['2','Parafuso de ajuste da corrente']]],
+ '084-071':['Pedal de câmbio: verificação e lubrificação','6-36',[]],
+ '084-072':['Cavalete lateral e central: verificação e lubrificação','6-36',[]],
+ '085-073':['Verificação do garfo dianteiro','6-37',[]],
+ '086-074':['Verificação da direção','6-38',[]],
+ '087-075':['Bateria, atrás do painel A','6-39',[['1','Cabo negativo (preto)'],['2','Cabo positivo (vermelho)']]],
+ '088-076':['Fusíveis, atrás do painel A','6-40',[['1','Fusível principal (15 A)'],['2','Fusível reserva']]],
+ '089-077':['Remoção do farol','6-41',[['1','Parafuso']]],
+ '090-078':['Lâmpada do farol (H4 35/35 W)','6-42',[['1','Fixador da lâmpada do farol']]],
+ '090-080':['Lente da lanterna traseira','6-42',[['1','Parafuso']]],
+ '091-081':['Lente do pisca','6-43',[['1','Parafuso']]],
+ '093-082':['Roda dianteira com freio a tambor (K, K1 e E)','6-45',[]],
+ '095-087':['Roda traseira: freio e eixo','6-47',[]],
+ '108-092':['Número de série do chassi, na coluna de direção','9-1',[['1','Número de série do chassi'],['2','Ano de fabricação']]],
+ '108-093':['Número de série do motor','9-1',[['1','Número de série do motor']]]
+};
+// ---- diagramas do catálogo e do manual
+const FG=JSON.parse(document.getElementById('figdata').textContent);
+function dgs(id){return (DG[id]||[]).filter(d=>d[0]==='m'?FG.m[d[1]]:FG.c[d[1]])}
+function dgLabel(d){
+ if(d[0]==='c'){const f=FG.c[d[1]];return `Fig. ${d[1]} · nº ${d[2].join(', ')}${d[3]?' · '+d[3]:''}`}
+ return 'Manual · '+MC[d[1]][0];
+}
+function dgSrc(d,thumb){return 'figs/'+(thumb?'t/':'')+(d[0]==='c'?'c'+d[1]:'m'+d[1])+'.png'}
+function dgThumbs(p){
+ const L=dgs(p.id);if(!L.length)return '';
+ return `<div class="dg"><p class="dgh">Diagramas (${L.length})</p><div class="dgl">${L.map((d,i)=>`<button class="dgb" data-dg="${p.id}" data-i="${i}" title="${esc(dgLabel(d))}"><img src="${dgSrc(d,1)}" alt="" loading="lazy"><span>${d[0]==='c'?'Catálogo · fig. '+d[1]:'Manual · p. '+MC[d[1]][1]}</span></button>`).join('')}</div>${pinned?'':'<p class="dgn">Clique na peça para fixar a ficha e abrir os diagramas.</p>'}</div>`;
+}
+const vw={el:$('#vwr'),part:null,i:0,zoom:false,sel:null,ret:null};
+function vfit(){
+ const d=dgs(vw.part)[vw.i];if(!d)return;
+ const m=d[0]==='c'?FG.c[d[1]]:FG.m[d[1]],box=$('#vimg'),vin=$('#vin');
+ const bw=box.clientWidth,bh=box.clientHeight,r=m.w/m.h;
+ let w=Math.min(bw,bh*r);const zw=Math.max(m.w,d[0]==='c'?w*1.7:w);
+ $('#vz').disabled=zw<w+40;if($('#vz').disabled&&vw.zoom){vw.zoom=false;$('#vz').setAttribute('aria-pressed','false');$('#vz').textContent='Ampliar'}
+ if(vw.zoom)w=zw;
+ vin.style.width=Math.floor(w)+'px';vin.style.height=Math.floor(w/r)+'px';
+}
+function vmark(nums){
+ const d=dgs(vw.part)[vw.i];$('#vhl').innerHTML='';
+ if(!d||d[0]!=='c')return;
+ const pos=FG.c[d[1]].pos;
+ $('#vhl').innerHTML=nums.flatMap(n=>(pos[n]||[]).map(([x,y])=>`<span class="hl" style="left:${x}%;top:${y}%"></span>`)).join('');
+ const first=nums.map(n=>pos[n]).find(Boolean);
+ if(vw.zoom&&first){const box=$('#vimg'),vin=$('#vin');box.scrollTo({left:first[0][0]/100*vin.clientWidth-box.clientWidth/2,top:first[0][1]/100*vin.clientHeight-box.clientHeight/2,behavior:'smooth'})}
+}
+function vshow(){
+ const L=dgs(vw.part),d=L[vw.i],p=byId[vw.part];
+ $('#vc').textContent=(vw.i+1)+' / '+L.length;
+ $('#vp').disabled=$('#vn').disabled=L.length<2;
+ vw.zoom=false;$('#vz').setAttribute('aria-pressed','false');$('#vz').textContent='Ampliar';vw.sel=null;
+ const img=$('#vim');$('#vld').hidden=false;img.style.visibility='hidden';
+ img.onload=()=>{$('#vld').hidden=true;img.style.visibility='visible'};
+ img.src=dgSrc(d);vfit();
+ if(d[0]==='c'){
+  const f=FG.c[d[1]],on=d[2].map(String);
+  $('#vk').textContent=`Catálogo de peças · fig. ${d[1]}${d[3]?' · versão '+d[3]:''} · peça ${p.n}: ${p.nm}`;
+  $('#vt').textContent=f.t;img.alt=`Vista explodida: ${f.t}`;
+  const miss=on.filter(n=>!f.pos[n]);
+  $('#vleg').innerHTML=`<h4>Esta peça no desenho</h4><ol>${f.i.filter(x=>on.includes(x[0])).map(x=>`<li class="on" data-n="${x[0]}"><b>${x[0]}</b><span>${esc(x[1])}</span><small>${esc(x[2])}</small></li>`).join('')}</ol>${miss.length?`<p class="vnote">Não marquei automaticamente o nº ${miss.join(', ')} no desenho: procure o número ao lado da peça.</p>`:''}<h4>Todas as peças da figura</h4><ol>${f.i.map(x=>`<li data-n="${x[0]}"${on.includes(x[0])?' class="on"':''}><b>${x[0]}</b><span>${esc(x[1])}</span><small>${esc(x[2])}</small></li>`).join('')}</ol><p class="vsrc">Catálogo de peças 1N18D-280P1, p. ${f.p}. Toque num item para destacá-lo no desenho.</p>`;
+  vmark(on);
+ }else{
+  const c=MC[d[1]];
+  $('#vk').textContent=`Manual do proprietário · p. ${c[1]} · peça ${p.n}: ${p.nm}`;
+  $('#vt').textContent=c[0];img.alt=c[0];
+  $('#vleg').innerHTML=(c[2].length?`<h4>Legenda</h4><ol>${c[2].map(x=>`<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join('')}</ol>`:'')+`<p class="vsrc">Manual do proprietário Factor YBR125 (U18DW6W0), p. ${c[1]}.</p>`;
+  vmark([]);
+ }
+ $('#vimg').scrollTo(0,0);
+}
+function vopen(id,i){
+ if(!dgs(id).length)return;
+ vw.part=id;vw.i=i||0;vw.ret=document.activeElement;vw.el.hidden=false;document.body.style.overflow='hidden';
+ vshow();$('#vx').focus();
+}
+function vclose(){vw.el.hidden=true;document.body.style.overflow='';$('#vim').removeAttribute('src');if(vw.ret&&vw.ret.focus)vw.ret.focus()}
+function vstep(k){const n=dgs(vw.part).length;vw.i=(vw.i+k+n)%n;vshow()}
+$('#vx').addEventListener('click',vclose);
+$('#vp').addEventListener('click',()=>vstep(-1));$('#vn').addEventListener('click',()=>vstep(1));
+$('#vz').addEventListener('click',e=>{vw.zoom=!vw.zoom;e.currentTarget.setAttribute('aria-pressed',vw.zoom);e.currentTarget.textContent=vw.zoom?'Ajustar':'Ampliar';vfit();const d=dgs(vw.part)[vw.i];if(d[0]==='c')vmark(vw.sel||d[2].map(String))});
+vw.el.addEventListener('click',e=>{if(e.target===vw.el)vclose()});
+$('#vleg').addEventListener('click',e=>{
+ const li=e.target.closest('li[data-n]');if(!li)return;
+ $('#vleg').querySelectorAll('li.sel').forEach(x=>x.classList.remove('sel'));
+ $('#vleg').querySelectorAll(`li[data-n="${li.dataset.n}"]`).forEach(x=>x.classList.add('sel'));
+ vw.sel=[li.dataset.n];vmark(vw.sel);
+});
+addEventListener('keydown',e=>{
+ if(vw.el.hidden)return;
+ if(e.key==='Escape')vclose();else if(e.key==='ArrowLeft')vstep(-1);else if(e.key==='ArrowRight')vstep(1);
+ else if(e.key==='Tab'){const f=[...vw.el.querySelectorAll('button:not([disabled])')];if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+});
+const vro=new ResizeObserver(()=>{if(!vw.el.hidden)vfit()});vro.observe($('#vimg'));
+card.addEventListener('click',e=>{const b=e.target.closest('[data-dg]');if(b){vw.sel=null;vopen(b.dataset.dg,+b.dataset.i)}});
+setView(VK[location.hash.slice(1)]?location.hash.slice(1):'esquerda');
+$('#np').textContent=parts.length;
+{const sc=$('.scroller');if(sc.scrollWidth>sc.clientWidth)sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)*.42}
+
+// camadas, lado e versão
+$('#layers').insertAdjacentHTML('beforeend',Object.entries(LY).map(([k,v])=>`<button class="chip" data-ly="${k}" aria-pressed="true"><i></i>${v}</button>`).join(''));
+$('#layers').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);svg.classList.toggle('h-'+b.dataset.ly,!on)});
+function seg(sel,fn){const box=$(sel);box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v||b.dataset.m)})}
+seg('#side',v=>svg.dataset.side=v);
+seg('#ver',v=>{document.documentElement.dataset.ver=v;count()});
+
+// tabela
+const tb=$('#tbl tbody'),all=[...parts].sort((a,b)=>a.n-b.n);
+tb.innerHTML=all.map(p=>`<tr data-id="${p.id}" class="${p.ver||''}" tabindex="0"><td>${p.n}</td><td>${esc(p.nm)}${p.ver?`<br><span class="note">${VR[p.ver]}</span>`:''}</td><td>${LY[p.ly]}</td><td>${p.sd==='E'?'Esquerdo':p.sd==='D'?'Direito':'Centro'}</td><td>${esc(p.onde)}</td><td class="sp">${esc([p.spec,p.pn].filter(Boolean).join(' · '))}</td><td>${dgs(p.id).length?`<button class="tdg" data-dg="${p.id}">Ver (${dgs(p.id).length})</button>`:''}</td></tr>`).join('');
+function count(){const v=[...tb.rows].filter(r=>r.offsetParent!==null&&!r.hidden).length;$('#cnt').textContent=v+' peças'}
+$('#q').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();[...tb.rows].forEach(r=>r.hidden=q&&!r.textContent.toLowerCase().includes(q));count()});
+function go(r){if(!svg.querySelector(`.pt[data-id="${r.dataset.id}"]`))setView('esquerda',1);pin(r.dataset.id);$('#sheet').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+tb.addEventListener('click',e=>{const b=e.target.closest('.tdg');if(b){vw.sel=null;vopen(b.dataset.dg,0);return}const r=e.target.closest('tr');if(r)go(r)});
+tb.addEventListener('keydown',e=>{const r=e.target.closest('tr');if(r&&e.key==='Enter')go(r)});
+count();
+
+// simulador do guidão (vista de cima)
+const O0=[320,250];
+const rot=(p,a)=>{const r=a*Math.PI/180,c=Math.cos(r),s=Math.sin(r),x=p[0]-O0[0],y=p[1]-O0[1];return[O0[0]+x*c-y*s,O0[1]+x*s+y*c]};
+const CB={cl:{perch:[155,288],clip:[260,264],exit:[298,462],nom:12,k:1.05,slack:{ok:28,bad:1.5},mode:'ok',spec:[10,15]},
+          th:{perch:[485,288],clip:[380,264],exit:[342,462],nom:5,k:.62,slack:{ok:28,bad:1.2},mode:'ok',spec:[3,7]}};
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const f1=v=>v.toFixed(1);
+function cable(a,c){
+ const p=rot(c.perch,a),q=c.clip,ch=dist(p,q),L=dist(c.perch,q)+c.slack[c.mode],s=L-ch,h=s>0?Math.sqrt(3*ch*s/8):0;
+ let nx=-(q[1]-p[1])/ch,ny=(q[0]-p[0])/ch;if(ny>0){nx=-nx;ny=-ny}
+ const m=[(p[0]+q[0])/2+nx*2*h,(p[1]+q[1])/2+ny*2*h];
+ return{lx:(p[0]+q[0])/2,ly:Math.min(p[1],q[1])-14-h,d:`M${f1(p[0])},${f1(p[1])} Q${f1(m[0])},${f1(m[1])} ${q[0]},${q[1]}`,u:`M${q[0]},${q[1]} L${c.exit[0]},${c.exit[1]}`,free:c.nom-c.k*Math.max(0,-s),taut:s<0};
+}
+function stat(el,free,c,txt){const [lo]=c.spec;el.className='st '+(free>=lo?'ok':free>0?'warn':'bad');el.textContent=free>=lo?txt[0]:free>0?txt[1]:txt[2]}
+let ang=0;
+function draw(){
+ $('#steer').setAttribute('transform',`rotate(${ang} 320 250)`);
+ const a=cable(ang,CB.cl),b=cable(ang,CB.th);
+ $('#clp').setAttribute('d',a.d);$('#clu').setAttribute('d',a.u);$('#clp').classList.toggle('taut',a.taut);
+ $('#thp').setAttribute('d',b.d);$('#thu').setAttribute('d',b.u);$('#thp').classList.toggle('taut',b.taut);
+ $('#clw').textContent=a.taut?'esticado':'';$('#thw').textContent=b.taut?'esticado':'';
+ $('#clw').setAttribute('x',f1(a.lx));$('#clw').setAttribute('y',f1(a.ly));$('#thw').setAttribute('x',f1(b.lx));$('#thw').setAttribute('y',f1(b.ly));
+ $('#ang').textContent=ang===0?'Guidão reto':`Guidão ${Math.abs(ang)}° à ${ang<0?'esquerda':'direita'}`;
+ const fc=Math.max(a.free,-9),ft=Math.max(b.free,-9);
+ $('#vcl').textContent=(a.free<=0?'0':a.free.toFixed(1).replace('.',','))+' mm';
+ $('#vth').textContent=(b.free<=0?'0':b.free.toFixed(1).replace('.',','))+' mm';
+ $('#kcl').style.left=Math.min(Math.max(fc,0),16)/16*100+'%';$('#kth').style.left=Math.min(Math.max(ft,0),16)/16*100+'%';
+ stat($('#scl'),a.free,CB.cl,['Dentro do especificado (10–15 mm): a embreagem acopla por inteiro.','Folga abaixo de 10 mm: a embreagem começa a não acoplar por inteiro.','Sem folga: o cabo está puxando a embreagem. O motor sobe de giro e a moto não traciona — o sintoma que você descreveu.']);
+ stat($('#sth'),b.free,CB.th,['Dentro do especificado (3–7 mm).','Folga pequena: a marcha lenta pode oscilar ao virar.','Sem folga: o cabo abre o acelerador e o giro sobe sozinho na curva.']);
+ $('#rng').value=ang;
+}
+$('#rng').addEventListener('input',e=>{ang=+e.target.value;draw()});
+document.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{ang=+b.dataset.a;draw()}));
+seg('#mcl',m=>{CB.cl.mode=m;draw()});seg('#mth',m=>{CB.th.mode=m;draw()});
+let raf=0;
+$('#sweep').addEventListener('click',()=>{
+ cancelAnimationFrame(raf);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){ang=-38;draw();return}
+ const t0=performance.now(),dur=4200;
+ const step=t=>{const k=Math.min((t-t0)/dur,1);ang=Math.round(-38*Math.sin(k*2*Math.PI));draw();if(k<1)raf=requestAnimationFrame(step)};
+ raf=requestAnimationFrame(step);
+});
+draw();
+}
+</script>
+</body>
+</html>
